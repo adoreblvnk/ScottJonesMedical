@@ -1,0 +1,25 @@
+{
+    "name": "sjm/scottjonesmedical",
+    "description": "INF1005 Project",
+    "type": "project",
+    "authors": [
+        {
+            "name": "adoreblvnk",
+            "email": "83258252+adoreblvnk@users.noreply.github.com"
+        }
+    ],
+    "require": {
+        "phpmailer/phpmailer": "^7.0",
+        "dompdf/dompdf": "^3.1",
+        "stefangabos/zebra_session": "^4.1",
+        "google-gemini-php/client": "^2.7",
+        "symfony/http-client": "^7.4",
+        "nyholm/psr7": "^1.8",
+        "psr/http-client": "^1.0"
+    },
+    "config": {
+        "allow-plugins": {
+            "php-http/discovery": true
+        }
+    }
+}
