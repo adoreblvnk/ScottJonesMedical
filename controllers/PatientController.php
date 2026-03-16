@@ -1,0 +1,79 @@
+<?php
+// /controllers/PatientController.php
+
+class PatientController {
+    private $db;
+
+    public function __construct($db) {
+        $this->db = $db;
+    }
+
+    public function dashboard() {
+        if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'patient') {
+            header('Location: /login');
+            exit;
+        }
+        
+        $patientId = $_SESSION['user_id'];
+
+        // Fetch upcoming appointments
+        $stmt = $this->db->prepare("
+            SELECT a.id, a.start_time, a.reason, u.full_name as doctor_name, c.name as clinic_name 
+            FROM appointments a 
+            JOIN doctors d ON a.doctor_id = d.id 
+            JOIN users u ON d.user_id = u.id 
+            JOIN clinics c ON d.clinic_id = c.id 
+            WHERE a.patient_id = ? AND a.start_time >= NOW() AND a.status = 'booked'
+            ORDER BY a.start_time ASC
+        ");
+        $stmt->execute([$patientId]);
+        $upcoming = $stmt->fetchAll();
+
+        // Fetch past appointments
+        $stmt = $this->db->prepare("
+            SELECT a.id, a.start_time, a.reason, u.full_name as doctor_name, c.name as clinic_name, a.status
+            FROM appointments a 
+            JOIN doctors d ON a.doctor_id = d.id 
+            JOIN users u ON d.user_id = u.id 
+            JOIN clinics c ON d.clinic_id = c.id 
+            WHERE a.patient_id = ? AND (a.start_time < NOW() OR a.status != 'booked')
+            ORDER BY a.start_time DESC
+        ");
+        $stmt->execute([$patientId]);
+        $past = $stmt->fetchAll();
+
+        $userName = $_SESSION['full_name'];
+        require __DIR__ . '/../views/patient-dashboard.php';
+    }
+
+    public function book() {
+        if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'patient') {
+            header('Location: /login');
+            exit;
+        }
+        
+        $doctorId = $_GET['doctor_id'] ?? null;
+        if (!$doctorId) {
+            header('Location: /directory');
+            exit;
+        }
+
+        // Fetch doctor details and clinic hours to show on booking page
+        $stmt = $this->db->prepare("
+            SELECT u.full_name, d.specialty, c.name as clinic_name, c.opening_time, c.closing_time 
+            FROM doctors d 
+            JOIN users u ON d.user_id = u.id 
+            JOIN clinics c ON d.clinic_id = c.id 
+            WHERE d.id = ?
+        ");
+        $stmt->execute([$doctorId]);
+        $doctor = $stmt->fetch();
+
+        if (!$doctor) {
+            header('Location: /directory');
+            exit;
+        }
+
+        require __DIR__ . '/../views/patient-book.php';
+    }
+}

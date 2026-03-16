@@ -1,0 +1,184 @@
+<?php
+// /controllers/DoctorDashboardController.php
+
+class DoctorDashboardController {
+    private $db;
+
+    public function __construct($db) {
+        $this->db = $db;
+    }
+
+    public function dashboard() {
+        if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'doctor') {
+            header('Location: /login');
+            exit;
+        }
+        $userName = $_SESSION['full_name'];
+
+        // Fetch doctor ID and clinic hours
+        $stmt = $this->db->prepare("
+            SELECT d.id, c.name as clinic_name, c.opening_time, c.closing_time
+            FROM doctors d 
+            JOIN clinics c ON d.clinic_id = c.id 
+            WHERE d.user_id = ?
+        ");
+        $stmt->execute([$_SESSION['user_id']]);
+        $doctor = $stmt->fetch();
+
+        if (!$doctor) {
+            echo "Error: Doctor profile not found.";
+            exit;
+        }
+
+        // Fetch Analytics Data for Chart.js
+        $stmt = $this->db->prepare("
+            SELECT reason, COUNT(*) as count 
+            FROM appointments 
+            WHERE doctor_id = ? AND status != 'cancelled' 
+            GROUP BY reason
+        ");
+        $stmt->execute([$doctor['id']]);
+        $analytics = $stmt->fetchAll();
+
+        require __DIR__ . '/../views/doctor-dashboard.php';
+    }
+
+    public function getSchedule() {
+        header('Content-Type: application/json');
+        if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'doctor') {
+            echo json_encode([]);
+            exit;
+        }
+
+        try {
+            // Get doctor ID
+            $stmt = $this->db->prepare("SELECT id FROM doctors WHERE user_id = ?");
+            $stmt->execute([$_SESSION['user_id']]);
+            $doctorId = $stmt->fetchColumn();
+
+            // Get booked appointments with patient info
+            $stmt = $this->db->prepare("
+                SELECT a.id, a.patient_id, a.start_time as start, a.end_time as end, a.reason, a.notes, u.full_name as patient_name
+                FROM appointments a
+                JOIN users u ON a.patient_id = u.id
+                WHERE a.doctor_id = ? AND a.status != 'cancelled'
+            ");
+            $stmt->execute([$doctorId]);
+            $appointments = $stmt->fetchAll();
+
+            // Get doctor leaves
+            $stmt = $this->db->prepare("SELECT id, leave_start_date as start, leave_end_date as end FROM doctor_leaves WHERE doctor_id = ?");
+            $stmt->execute([$doctorId]);
+            $leaves = $stmt->fetchAll();
+
+            $leaveEvents = array_map(function($leave) {
+                return [
+                    'id' => 'leave_' . $leave['id'],
+                    'start' => $leave['start'],
+                    'end' => $leave['end'], 
+                    'allDay' => true,
+                    'color' => '#E63946',
+                    'textColor' => '#F4F4F0',
+                    'title' => 'Away/On Leave',
+                    'extendedProps' => ['type' => 'leave']
+                ];
+            }, $leaves);
+
+            $bookedEvents = array_map(function($app) {
+                return [
+                    'id' => 'app_' . $app['id'],
+                    'start' => $app['start'],
+                    'end' => $app['end'],
+                    'title' => htmlspecialchars($app['patient_name']),
+                    'color' => '#0B3B24', // Deep Forest green for doctor's view
+                    'extendedProps' => [
+                        'type' => 'appointment',
+                        'patient_id' => $app['patient_id'],
+                        'patient_name' => $app['patient_name'],
+                        'reason' => $app['reason'],
+                        'notes' => $app['notes']
+                    ]
+                ];
+            }, $appointments);
+
+            echo json_encode(array_merge($bookedEvents, $leaveEvents));
+        } catch (PDOException $e) {
+            echo json_encode(['error' => $e->getMessage()]);
+        }
+    }
+
+    public function setLeave() {
+        header('Content-Type: application/json');
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !isset($_SESSION['user_id']) || $_SESSION['role'] !== 'doctor') {
+            echo json_encode(['success' => false, 'message' => 'Unauthorized']);
+            exit;
+        }
+
+        $input = json_decode(file_get_contents('php://input'), true);
+        $startDate = $input['start_date'] ?? null;
+        $endDate = $input['end_date'] ?? null;
+
+        if (!$startDate || !$endDate) {
+            echo json_encode(['success' => false, 'message' => 'Missing dates']);
+            exit;
+        }
+
+        try {
+            $stmt = $this->db->prepare("SELECT id FROM doctors WHERE user_id = ?");
+            $stmt->execute([$_SESSION['user_id']]);
+            $doctorId = $stmt->fetchColumn();
+
+            // Check for overlapping leave
+            $stmt = $this->db->prepare("
+                SELECT COUNT(*) FROM doctor_leaves 
+                WHERE doctor_id = ? 
+                AND (leave_start_date < ? AND leave_end_date > ?)
+            ");
+            $stmt->execute([$doctorId, $endDate, $startDate]);
+            
+            if ($stmt->fetchColumn() > 0) {
+                echo json_encode(['success' => false, 'message' => 'You have already marked yourself as away during this period.']);
+                exit;
+            }
+
+            // Insert leave
+            $stmt = $this->db->prepare("INSERT INTO doctor_leaves (doctor_id, leave_start_date, leave_end_date) VALUES (?, ?, ?)");
+            $stmt->execute([$doctorId, $startDate, $endDate]);
+
+            echo json_encode(['success' => true]);
+        } catch (PDOException $e) {
+            echo json_encode(['success' => false, 'message' => 'Database error']);
+        }
+    }
+
+    public function cancelLeave() {
+        header('Content-Type: application/json');
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !isset($_SESSION['user_id']) || $_SESSION['role'] !== 'doctor') {
+            echo json_encode(['success' => false, 'message' => 'Unauthorized']);
+            exit;
+        }
+
+        $input = json_decode(file_get_contents('php://input'), true);
+        $leaveId = $input['leave_id'] ?? null;
+
+        if (!$leaveId) {
+            echo json_encode(['success' => false, 'message' => 'Missing leave ID']);
+            exit;
+        }
+
+        try {
+            $stmt = $this->db->prepare("SELECT id FROM doctors WHERE user_id = ?");
+            $stmt->execute([$_SESSION['user_id']]);
+            $doctorId = $stmt->fetchColumn();
+
+            // Delete leave
+            $stmt = $this->db->prepare("DELETE FROM doctor_leaves WHERE id = ? AND doctor_id = ?");
+            $stmt->execute([$leaveId, $doctorId]);
+
+            echo json_encode(['success' => true]);
+        } catch (PDOException $e) {
+            echo json_encode(['success' => false, 'message' => 'Database error']);
+        }
+    }
+
+}

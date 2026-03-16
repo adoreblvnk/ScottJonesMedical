@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scott Jones Medical</title>
+    <!-- Bootstrap 5 for Grid only -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,900,500,700,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="noise-overlay"></div>
+    <header class="border-bottom-brutal">
+        <nav class="navbar navbar-expand-lg py-3">
+            <div class="container">
+                <a class="navbar-brand text-uppercase fw-bold" href="/">Scott Jones <span class="text-accent">Medical</span></a>
+                <button class="navbar-toggler rounded-0 border-brutal" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link fw-bold text-uppercase" href="/directory">Our Specialists</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link fw-bold text-uppercase text-accent" href="/ai-matcher">AI Matcher</a>
+                        </li>
+                        <?php if(isset($_SESSION['user_id'])): ?>
+                            <li class="nav-item">
+                                <?php if($_SESSION['role'] === 'patient'): ?>
+                                    <a class="nav-link fw-bold text-uppercase" href="/patient/dashboard">Dashboard</a>
+                                <?php elseif($_SESSION['role'] === 'doctor'): ?>
+                                    <a class="nav-link fw-bold text-uppercase" href="/doctor/dashboard">Dashboard</a>
+                                <?php endif; ?>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link fw-bold text-uppercase" href="/logout">Logout</a>
+                            </li>
+                        <?php else: ?>
+                            <li class="nav-item">
+                                <a class="nav-link fw-bold text-uppercase" href="/login">Login</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link fw-bold text-uppercase text-accent" href="/register">Register</a>
+                            </li>
+                        <?php endif; ?>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main>
