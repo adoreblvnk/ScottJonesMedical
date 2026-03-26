@@ -54,6 +54,7 @@ CREATE TABLE IF NOT EXISTS doctor_leaves (
     doctor_id INT NOT NULL,
     leave_start_date DATE NOT NULL,
     leave_end_date DATE NOT NULL,
+    reason TEXT,
     FOREIGN KEY (doctor_id) REFERENCES doctors(id) ON DELETE CASCADE
 );
 
