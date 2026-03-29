@@ -46,6 +46,7 @@ CREATE TABLE IF NOT EXISTS appointments (
     end_time DATETIME NOT NULL,
     status ENUM('booked', 'cancelled', 'rescheduled') NOT NULL DEFAULT 'booked',
     reason VARCHAR(255) DEFAULT 'GENERAL CONSULTATION',
+    notes TEXT,
     FOREIGN KEY (patient_id) REFERENCES users(id) ON DELETE CASCADE,
     FOREIGN KEY (doctor_id) REFERENCES doctors(id) ON DELETE CASCADE
 );
