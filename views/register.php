@@ -20,11 +20,11 @@ require_once __DIR__ . '/../includes/header.php';
         <?= Sjm\Security\Csrf::getField() ?>
             <div class="mb-4">
                 <label for="full_name">Full Name</label>
-                <input type="text" name="full_name" id="full_name" class="form-control form-control-brutal w-100" value="<?= $full_name ?>" required autofocus>
+                <input type="text" name="full_name" id="full_name" class="form-control form-control-brutal w-100" value="<?= $full_name ?? '' ?>" required autofocus>
             </div>
             <div class="mb-4">
                 <label for="email">Email Address</label>
-                <input type="email" name="email" id="email" class="form-control form-control-brutal w-100" value="<?= $email ?>" required>
+                <input type="email" name="email" id="email" class="form-control form-control-brutal w-100" value="<?= $email ?? '' ?>" required>
             </div>
             <div class="mb-4">
                 <label for="password">Password</label>
