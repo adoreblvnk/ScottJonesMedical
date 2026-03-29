@@ -3,7 +3,6 @@ declare(strict_types=1);
 
 namespace Sjm\Controllers;
 
-use Sjm\Security\Csrf;
 use PDO;
 
 class AIService {
@@ -17,10 +16,6 @@ class AIService {
             exit;
         }
 
-        if (!Csrf::validateToken($_SERVER['HTTP_X_CSRF_TOKEN'] ?? null)) {
-            echo json_encode(['error' => 'Invalid CSRF token.']);
-            exit;
-        }
 
         $input = json_decode(file_get_contents('php://input'), true);
         $symptoms = $input['symptoms'] ?? '';
@@ -43,7 +38,7 @@ class AIService {
         }
 
         // Call Gemini API (using curl for reliability without specific library documentation)
-        $url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=" . $apiKey;
+        $url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=" . $apiKey;
         $data = [
             "contents" => [
                 [

@@ -3,7 +3,6 @@ declare(strict_types=1);
 
 namespace Sjm\Controllers;
 
-use Sjm\Security\Csrf;
 use PDO;
 use PDOException;
 
@@ -136,10 +135,6 @@ class DoctorDashboardController {
             exit;
         }
 
-        if (!Csrf::validateToken($_SERVER['HTTP_X_CSRF_TOKEN'] ?? null)) {
-            echo json_encode(['success' => false, 'message' => 'Invalid CSRF token.']);
-            exit;
-        }
 
         $input = json_decode(file_get_contents('php://input'), true);
         $startDate = $input['start_date'] ?? null;
@@ -198,10 +193,6 @@ class DoctorDashboardController {
             exit;
         }
 
-        if (!Csrf::validateToken($_SERVER['HTTP_X_CSRF_TOKEN'] ?? null)) {
-            echo json_encode(['success' => false, 'message' => 'Invalid CSRF token.']);
-            exit;
-        }
 
         $input = json_decode(file_get_contents('php://input'), true);
         $appointmentId = $input['appointment_id'] ?? null;
@@ -240,10 +231,6 @@ class DoctorDashboardController {
             exit;
         }
 
-        if (!Csrf::validateToken($_SERVER['HTTP_X_CSRF_TOKEN'] ?? null)) {
-            echo json_encode(['success' => false, 'message' => 'Invalid CSRF token.']);
-            exit;
-        }
 
         $input = json_decode(file_get_contents('php://input'), true);
         $leaveId = $input['leave_id'] ?? null;

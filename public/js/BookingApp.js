@@ -102,8 +102,7 @@ export default class BookingApp extends Component {
             const response = await fetch('/api/appointments/book', {
                 method: 'POST',
                 headers: { 
-                    'Content-Type': 'application/json', 
-                    'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').getAttribute('content') 
+                    'Content-Type': 'application/json' 
                 },
                 body: JSON.stringify({
                     doctor_id: doctorId,

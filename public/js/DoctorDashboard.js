@@ -115,8 +115,7 @@ export default class DoctorDashboard extends Component {
                 const response = await fetch('/api/doctor/leave', {
                     method: 'POST',
                     headers: { 
-                        'Content-Type': 'application/json', 
-                        'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').getAttribute('content') 
+                        'Content-Type': 'application/json' 
                     },
                     body: JSON.stringify({
                         start_date: info.startStr,
@@ -144,8 +143,7 @@ export default class DoctorDashboard extends Component {
                 const response = await fetch('/api/doctor/appointments/cancel', {
                     method: 'POST',
                     headers: { 
-                        'Content-Type': 'application/json', 
-                        'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').getAttribute('content') 
+                        'Content-Type': 'application/json' 
                     },
                     body: JSON.stringify({ appointment_id: id.replace('app_', '') })
                 });
@@ -172,8 +170,7 @@ export default class DoctorDashboard extends Component {
                 const response = await fetch('/api/doctor/leave/cancel', {
                     method: 'POST',
                     headers: { 
-                        'Content-Type': 'application/json', 
-                        'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').getAttribute('content') 
+                        'Content-Type': 'application/json' 
                     },
                     body: JSON.stringify({ leave_id: id.replace('leave_', '') })
                 });

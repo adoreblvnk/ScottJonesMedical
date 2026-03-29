@@ -17,7 +17,6 @@ require_once __DIR__ . '/../includes/header.php';
         <?php endif; ?>
 
         <form action="/register" method="POST">
-        <?= Sjm\Security\Csrf::getField() ?>
             <div class="mb-4">
                 <label for="full_name">Full Name</label>
                 <input type="text" name="full_name" id="full_name" class="form-control form-control-brutal w-100" value="<?= $full_name ?? '' ?>" required autofocus>

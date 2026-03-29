@@ -22,7 +22,7 @@ export default class SymptomMatcher extends Component {
         try {
             const response = await fetch('/api/match-symptoms', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').getAttribute('content') },
+                headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ symptoms: this.state.symptoms })
             });
             

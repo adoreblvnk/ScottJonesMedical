@@ -23,7 +23,6 @@ require_once __DIR__ . '/../includes/header.php';
         <?php endif; ?>
 
         <form action="/login" method="POST">
-        <?= Sjm\Security\Csrf::getField() ?>
             <div class="mb-4">
                 <label for="email">Email Address</label>
                 <input type="email" name="email" id="email" class="form-control form-control-brutal w-100" required autofocus>

@@ -87,7 +87,7 @@ export function initBookingCalendar(doctorId, calendarEl, selectionInfo, timeDis
         try {
             const response = await fetch('/api/appointments/book', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').getAttribute('content') },
+                headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     doctor_id: doctorId,
                     start_time: selectedSlot,
