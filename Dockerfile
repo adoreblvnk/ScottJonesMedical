@@ -1,28 +1,67 @@
 FROM php:8.2-apache
 
-# Install system dependencies and PHP extensions
 RUN apt-get update && apt-get install -y \
-    git \
     unzip \
     libzip-dev \
-    && docker-php-ext-install pdo pdo_mysql zip \
-    && a2enmod rewrite
+    mariadb-client-compat \
+ && docker-php-ext-install pdo pdo_mysql zip \
+ && a2enmod rewrite \
+ && rm -rf /var/lib/apt/lists/*
 
-# Install Composer
-COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
-
-# Change DocumentRoot to /var/www/html/public
 ENV APACHE_DOCUMENT_ROOT /var/www/html/public
-RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-available/*.conf
-RUN sed -ri -e 's!/var/www/!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/apache2.conf /etc/apache2/conf-available/*.conf
+RUN sed -ri \
+    -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-available/*.conf \
+    -e 's!/var/www/!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/apache2.conf /etc/apache2/conf-available/*.conf
 
-# Set the working directory
 WORKDIR /var/www/html
 
-# Copy the entrypoint script (Comment out if using Windows)
-#COPY docker-entrypoint.sh /usr/local/bin/
-#RUN chmod +x /usr/local/bin/docker-entrypoint.sh
+COPY config/schema.sql /config/schema.sql
+COPY config/seed_data.sql /config/seed_data.sql
+COPY config/seed_db.sh /config/seed_db.sh
+RUN chmod +x /config/seed_db.sh
 
-#Comment out entrypoint if using windows
-#ENTRYPOINT ["docker-entrypoint.sh"]
-CMD ["apache2-foreground"]
+RUN cat >/usr/local/bin/start-web <<'SH'
+#!/bin/sh
+set -eu
+
+DB_HOST="${DB_HOST:-db}"
+DB_NAME="${DB_NAME:-scott_jones_medical}"
+DB_USER="${DB_USER:-root}"
+DB_PASS="${DB_PASS:-root}"
+MAX_RETRIES="${DB_MAX_RETRIES:-30}"
+SLEEP_SECONDS="${DB_RETRY_SLEEP:-2}"
+
+i=0
+echo "Waiting for MySQL at ${DB_HOST}..."
+while [ "$i" -lt "$MAX_RETRIES" ]; do
+  if php -r '
+    try {
+      new PDO(
+        "mysql:host=" . getenv("DB_HOST") . ";dbname=" . getenv("DB_NAME"),
+        getenv("DB_USER"),
+        getenv("DB_PASS")
+      );
+      exit(0);
+    } catch (Throwable $e) {
+      exit(1);
+    }
+  '; then
+    echo "MySQL is ready."
+    break
+  fi
+
+  i=$((i + 1))
+  echo "MySQL not ready yet (${i}/${MAX_RETRIES}). Retrying in ${SLEEP_SECONDS}s..."
+  sleep "$SLEEP_SECONDS"
+done
+
+if [ "$i" -ge "$MAX_RETRIES" ]; then
+  echo "MySQL did not become available in time."
+  exit 1
+fi
+
+exec apache2-foreground
+SH
+
+RUN chmod +x /usr/local/bin/start-web
+CMD ["start-web"]

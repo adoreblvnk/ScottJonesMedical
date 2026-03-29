@@ -19,12 +19,12 @@ class AIService {
         }
 
         $apiKey = getenv('GEMINI_API_KEY');
-        if (!$apiKey || $apiKey === 'your_gemini_api_key_here') {
+        if (!$apiKey) {
             // Mock response if no valid key is provided
             $mockResponse = [
                 'specialty' => 'General Practice',
                 'explanation' => 'Based on your symptoms, we recommend consulting a General Practitioner first for a comprehensive evaluation.',
-                'doctors' => [6] // Ryan Kirwan's ID from init_db.php
+                'doctors' => [6] // Ryan Kirwan's ID from seed_db.sh sample data
             ];
             echo json_encode($mockResponse);
             exit;
