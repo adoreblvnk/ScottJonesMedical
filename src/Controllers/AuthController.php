@@ -4,6 +4,8 @@ declare(strict_types=1);
 namespace Sjm\Controllers;
 
 use PDO;
+use PHPMailer\PHPMailer\PHPMailer;
+use PHPMailer\PHPMailer\Exception;
 
 class AuthController {
     public function __construct(private readonly PDO $db) {}
@@ -105,15 +107,38 @@ class AuthController {
                     $stmt = $this->db->prepare("INSERT INTO password_resets (user_id, token, expires_at) VALUES (?, ?, ?)");
                     $stmt->execute([$user['id'], $token, $expires_at]);
 
-                    // Send email
+                    // Send email using PHPMailer
                     $reset_link = "http://" . $_SERVER['HTTP_HOST'] . "/reset-pwd?token=" . $token;
-                    // Usually we would use a library, but since no library is specified for sending email we use mail() or just display it if we can't.
-                    // The PRD mentions "Send reset link by email". Let's assume there's a simple mail function or we just write it to log if it fails.
-                    $subject = "Password Reset - Scott Jones Medical";
-                    $message = "Please click the following link to reset your password: " . $reset_link;
-                    $headers = "From: noreply@scottjones.med";
                     
-                    @mail($email, $subject, $message, $headers);
+                    $mail = new PHPMailer(true);
+                    try {
+                        // Server settings
+                        // Using environment variables for SMTP if available, fallback to mail() if not configured
+                        $smtp_host = getenv('SMTP_HOST');
+                        if ($smtp_host) {
+                            $mail->isSMTP();
+                            $mail->Host       = $smtp_host;
+                            $mail->SMTPAuth   = true;
+                            $mail->Username   = getenv('SMTP_USER') ?: '';
+                            $mail->Password   = getenv('SMTP_PASS') ?: '';
+                            $mail->SMTPSecure = getenv('SMTP_SECURE') ?: PHPMailer::ENCRYPTION_STARTTLS;
+                            $mail->Port       = getenv('SMTP_PORT') ?: 587;
+                        }
+
+                        // Recipients
+                        $mail->setFrom('noreply@scottjones.med', 'Scott Jones Medical');
+                        $mail->addAddress($email);
+
+                        // Content
+                        $mail->isHTML(true);
+                        $mail->Subject = 'Password Reset - Scott Jones Medical';
+                        $mail->Body    = "Please click the following link to reset your password: <a href='$reset_link'>$reset_link</a>";
+                        $mail->AltBody = "Please click the following link to reset your password: $reset_link";
+
+                        $mail->send();
+                    } catch (Exception $e) {
+                        error_log("Message could not be sent. Mailer Error: {$mail->ErrorInfo}");
+                    }
                     
                     // Display success (in reality, even if email doesn't exist, we'd say "if an account exists..." to prevent email enumeration, but here we can just show success)
                     $success = "If an account with that email exists, a reset link has been sent.";
