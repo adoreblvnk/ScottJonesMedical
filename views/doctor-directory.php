@@ -15,9 +15,9 @@ $isPatient = (isset($_SESSION['user_id']) && $_SESSION['role'] === 'patient') ? 
 </div>
 
 <script type="module">
-    import { h, render } from 'https://unpkg.com/preact?module';
-    import htm from 'https://unpkg.com/htm?module';
-    import { DoctorDirectory } from '/js/DoctorComponents.js';
+    import { h, render } from 'preact';
+    import htm from 'htm';
+    import { DoctorDirectory } from '@components/DoctorComponents.js';
 
     const html = htm.bind(h);
     const doctors = <?= json_encode($doctors) ?>;

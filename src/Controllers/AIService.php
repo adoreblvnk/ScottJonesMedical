@@ -1,12 +1,24 @@
 <?php
-// /controllers/AIService.php
+declare(strict_types=1);
+
+namespace Sjm\Controllers;
+
+use Sjm\Security\Csrf;
+use PDO;
 
 class AIService {
-    public function matchSymptoms() {
+    public function __construct(private readonly PDO $db) {}
+
+    public function matchSymptoms(): void {
         header('Content-Type: application/json');
         
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             echo json_encode(['error' => 'Method not allowed']);
+            exit;
+        }
+
+        if (!Csrf::validateToken($_SERVER['HTTP_X_CSRF_TOKEN'] ?? null)) {
+            echo json_encode(['error' => 'Invalid CSRF token.']);
             exit;
         }
 

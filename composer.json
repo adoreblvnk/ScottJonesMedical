@@ -8,6 +8,11 @@
             "email": "83258252+adoreblvnk@users.noreply.github.com"
         }
     ],
+    "autoload": {
+        "psr-4": {
+            "Sjm\\": "src/"
+        }
+    },
     "require": {
         "phpmailer/phpmailer": "^7.0",
         "dompdf/dompdf": "^3.1",

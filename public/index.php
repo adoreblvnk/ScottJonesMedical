@@ -3,6 +3,13 @@
 require_once __DIR__ . '/../vendor/autoload.php';
 require_once __DIR__ . '/../config/database.php';
 
+use Sjm\Controllers\AuthController;
+use Sjm\Controllers\PatientController;
+use Sjm\Controllers\DoctorController;
+use Sjm\Controllers\DoctorDashboardController;
+use Sjm\Controllers\AppointmentController;
+use Sjm\Controllers\AIService;
+
 // Initialize Database
 $database = new Database();
 $db = $database->getConnection();
@@ -26,7 +33,6 @@ switch ($route) {
         require __DIR__ . '/../views/home.php';
         break;
     case 'directory':
-        require __DIR__ . '/../controllers/DoctorController.php';
         $controller = new DoctorController($db);
         $controller->index();
         break;
@@ -34,67 +40,54 @@ switch ($route) {
         require __DIR__ . '/../views/ai-matcher.php';
         break;
     case 'login':
-        require __DIR__ . '/../controllers/AuthController.php';
         $controller = new AuthController($db);
         $controller->login();
         break;
     case 'register':
-        require __DIR__ . '/../controllers/AuthController.php';
         $controller = new AuthController($db);
         $controller->register();
         break;
     case 'logout':
-        require __DIR__ . '/../controllers/AuthController.php';
         $controller = new AuthController($db);
         $controller->logout();
         break;
     case 'patient/dashboard':
-        require __DIR__ . '/../controllers/PatientController.php';
         $controller = new PatientController($db);
         $controller->dashboard();
         break;
     case 'patient/book':
-        require __DIR__ . '/../controllers/PatientController.php';
         $controller = new PatientController($db);
         $controller->book();
         break;
     case 'doctor/dashboard':
-        require __DIR__ . '/../controllers/DoctorDashboardController.php';
         $controller = new DoctorDashboardController($db);
         $controller->dashboard();
         break;
     case 'api/match-symptoms':
-        require __DIR__ . '/../controllers/AIService.php';
-        $ai = new AIService();
+        $ai = new AIService($db);
         $ai->matchSymptoms();
         break;
     case 'api/appointments':
-        require __DIR__ . '/../controllers/AppointmentController.php';
         $controller = new AppointmentController($db);
         $controller->getBookedSlots();
         break;
     case 'api/appointments/book':
-        require __DIR__ . '/../controllers/AppointmentController.php';
         $controller = new AppointmentController($db);
         $controller->create();
         break;
     case 'api/appointments/cancel':
-        require __DIR__ . '/../controllers/AppointmentController.php';
         $controller = new AppointmentController($db);
         $controller->cancel();
         break;
     case 'api/doctor/schedule':
-        require __DIR__ . '/../controllers/DoctorDashboardController.php';
         $controller = new DoctorDashboardController($db);
         $controller->getSchedule();
         break;
     case 'api/doctor/leave':
-        require __DIR__ . '/../controllers/DoctorDashboardController.php';
         $controller = new DoctorDashboardController($db);
         $controller->setLeave();
         break;
     case 'api/doctor/leave/cancel':
-        require __DIR__ . '/../controllers/DoctorDashboardController.php';
         $controller = new DoctorDashboardController($db);
         $controller->cancelLeave();
         break;

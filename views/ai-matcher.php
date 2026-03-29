@@ -21,9 +21,9 @@ require_once __DIR__ . '/../includes/header.php';
 </div>
 
 <script type="module">
-    import { h, render } from 'https://unpkg.com/preact?module';
-    import htm from 'https://unpkg.com/htm?module';
-    import SymptomMatcher from '/js/SymptomMatcher.js';
+    import { h, render } from 'preact';
+    import htm from 'htm';
+    import SymptomMatcher from '@components/SymptomMatcher.js';
 
     const html = htm.bind(h);
     render(html`<${SymptomMatcher} />`, document.getElementById('ai-matcher-app'));

@@ -1,14 +1,16 @@
 <?php
-// /controllers/DoctorDashboardController.php
+declare(strict_types=1);
+
+namespace Sjm\Controllers;
+
+use Sjm\Security\Csrf;
+use PDO;
+use PDOException;
 
 class DoctorDashboardController {
-    private $db;
+    public function __construct(private readonly PDO $db) {}
 
-    public function __construct($db) {
-        $this->db = $db;
-    }
-
-    public function dashboard() {
+    public function dashboard(): void {
         if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'doctor') {
             header('Location: /login');
             exit;
@@ -40,10 +42,10 @@ class DoctorDashboardController {
         $stmt->execute([$doctor['id']]);
         $analytics = $stmt->fetchAll();
 
-        require __DIR__ . '/../views/doctor-dashboard.php';
+        require __DIR__ . '/../../views/doctor-dashboard.php';
     }
 
-    public function getSchedule() {
+    public function getSchedule(): void {
         header('Content-Type: application/json');
         if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'doctor') {
             echo json_encode([]);
@@ -107,10 +109,15 @@ class DoctorDashboardController {
         }
     }
 
-    public function setLeave() {
+    public function setLeave(): void {
         header('Content-Type: application/json');
         if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !isset($_SESSION['user_id']) || $_SESSION['role'] !== 'doctor') {
             echo json_encode(['success' => false, 'message' => 'Unauthorized']);
+            exit;
+        }
+
+        if (!Csrf::validateToken($_SERVER['HTTP_X_CSRF_TOKEN'] ?? null)) {
+            echo json_encode(['success' => false, 'message' => 'Invalid CSRF token.']);
             exit;
         }
 
@@ -151,10 +158,15 @@ class DoctorDashboardController {
         }
     }
 
-    public function cancelLeave() {
+    public function cancelLeave(): void {
         header('Content-Type: application/json');
         if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !isset($_SESSION['user_id']) || $_SESSION['role'] !== 'doctor') {
             echo json_encode(['success' => false, 'message' => 'Unauthorized']);
+            exit;
+        }
+
+        if (!Csrf::validateToken($_SERVER['HTTP_X_CSRF_TOKEN'] ?? null)) {
+            echo json_encode(['success' => false, 'message' => 'Invalid CSRF token.']);
             exit;
         }
 

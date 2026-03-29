@@ -1,5 +1,5 @@
-import { h } from 'https://unpkg.com/preact?module';
-import htm from 'https://unpkg.com/htm?module';
+import { h } from 'preact';
+import htm from 'htm';
 
 const html = htm.bind(h);
 

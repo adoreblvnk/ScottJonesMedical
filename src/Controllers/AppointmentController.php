@@ -1,14 +1,18 @@
 <?php
-// /controllers/AppointmentController.php
+declare(strict_types=1);
+
+namespace Sjm\Controllers;
+
+use Sjm\Security\Csrf;
+use PDO;
+use PDOException;
+use Exception;
+use DateTime;
 
 class AppointmentController {
-    private $db;
+    public function __construct(private readonly PDO $db) {}
 
-    public function __construct($db) {
-        $this->db = $db;
-    }
-
-    public function getBookedSlots() {
+    public function getBookedSlots(): void {
         header('Content-Type: application/json');
         $doctorId = $_GET['doctor_id'] ?? null;
 
@@ -60,7 +64,7 @@ class AppointmentController {
         }
     }
 
-    public function create() {
+    public function create(): void {
         header('Content-Type: application/json');
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             echo json_encode(['success' => false, 'message' => 'Invalid method']);
@@ -69,6 +73,11 @@ class AppointmentController {
 
         if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'patient') {
             echo json_encode(['success' => false, 'message' => 'Unauthorized']);
+            exit;
+        }
+
+        if (!Csrf::validateToken($_SERVER['HTTP_X_CSRF_TOKEN'] ?? null)) {
+            echo json_encode(['success' => false, 'message' => 'Invalid CSRF token.']);
             exit;
         }
 
@@ -159,7 +168,7 @@ class AppointmentController {
         }
     }
 
-    public function cancel() {
+    public function cancel(): void {
         header('Content-Type: application/json');
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             echo json_encode(['success' => false, 'message' => 'Invalid method']);
@@ -168,6 +177,11 @@ class AppointmentController {
 
         if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'patient') {
             echo json_encode(['success' => false, 'message' => 'Unauthorized']);
+            exit;
+        }
+
+        if (!Csrf::validateToken($_SERVER['HTTP_X_CSRF_TOKEN'] ?? null)) {
+            echo json_encode(['success' => false, 'message' => 'Invalid CSRF token.']);
             exit;
         }
 

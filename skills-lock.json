@@ -20,6 +20,11 @@
       "source": "asyrafhussin/agent-skills",
       "sourceType": "github",
       "computedHash": "1b25a60572ddd8b206eaf68b067cde70a9d002df572de8fefda703532cecfdad"
+    },
+    "preact-buildless-frontend": {
+      "source": "av/skills",
+      "sourceType": "github",
+      "computedHash": "d10ebfbcc00ccebd455af65a21bcb7857a41fba23f812a9294d166bae5ede388"
     }
   }
 }

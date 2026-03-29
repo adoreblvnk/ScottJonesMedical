@@ -1,5 +1,5 @@
-import { h, Component } from 'https://unpkg.com/preact?module';
-import htm from 'https://unpkg.com/htm?module';
+import { h, Component } from 'preact';
+import htm from 'htm';
 
 const html = htm.bind(h);
 
@@ -22,7 +22,7 @@ export default class SymptomMatcher extends Component {
         try {
             const response = await fetch('/api/match-symptoms', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').getAttribute('content') },
                 body: JSON.stringify({ symptoms: this.state.symptoms })
             });
             

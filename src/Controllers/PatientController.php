@@ -1,14 +1,14 @@
 <?php
-// /controllers/PatientController.php
+declare(strict_types=1);
+
+namespace Sjm\Controllers;
+
+use PDO;
 
 class PatientController {
-    private $db;
+    public function __construct(private readonly PDO $db) {}
 
-    public function __construct($db) {
-        $this->db = $db;
-    }
-
-    public function dashboard() {
+    public function dashboard(): void {
         if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'patient') {
             header('Location: /login');
             exit;
@@ -43,10 +43,10 @@ class PatientController {
         $past = $stmt->fetchAll();
 
         $userName = $_SESSION['full_name'];
-        require __DIR__ . '/../views/patient-dashboard.php';
+        require __DIR__ . '/../../views/patient-dashboard.php';
     }
 
-    public function book() {
+    public function book(): void {
         if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'patient') {
             header('Location: /login');
             exit;
@@ -74,6 +74,6 @@ class PatientController {
             exit;
         }
 
-        require __DIR__ . '/../views/patient-book.php';
+        require __DIR__ . '/../../views/patient-book.php';
     }
 }
