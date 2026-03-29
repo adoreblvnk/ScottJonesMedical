@@ -36,7 +36,7 @@ class PatientController {
             JOIN doctors d ON a.doctor_id = d.id 
             JOIN users u ON d.user_id = u.id 
             JOIN clinics c ON d.clinic_id = c.id 
-            WHERE a.patient_id = ? AND (a.start_time < NOW() OR a.status != 'booked')
+            WHERE a.patient_id = ? AND (a.start_time < NOW() OR a.status IN ('cancelled','completed'))
             ORDER BY a.start_time DESC
         ");
         $stmt->execute([$patientId]);
