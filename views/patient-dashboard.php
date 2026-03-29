@@ -3,9 +3,19 @@
 require_once __DIR__ . '/../includes/header.php';
 ?>
 <?php if (isset($_GET['success']) && $_GET['success'] === 'rescheduled'): ?>
-    <div class="alert alert-success border-brutal shadow-brutal">
-        Appointment successfully rescheduled.
+    <div class="notification-container">
+        <div class="brutal-toast success" id="reschedule-success">
+            <div class="brutal-toast-content">Appointment successfully rescheduled.</div>
+        </div>
     </div>
+    <script>
+        // Auto-hide after 4 seconds
+        setTimeout(() => {
+            const toast = document.getElementById('reschedule-success');
+            toast.style.animation = 'fadeOut 0.5s forwards';
+            setTimeout(() => toast.remove(), 500); // remove from DOM
+        }, 4000);
+    </script>
 <?php endif; ?>
 
 
