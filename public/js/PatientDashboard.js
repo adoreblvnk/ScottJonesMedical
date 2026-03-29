@@ -81,6 +81,14 @@ export default class PatientDashboard extends Component {
                                             Manage
                                         </button>
                                         <ul class="dropdown-menu border-brutal shadow-brutal rounded-0">
+                                            <li>
+                                                <a 
+                                                    class="dropdown-item font-display text-uppercase small py-2"
+                                                    href=${`/index.php?route=patient/reschedule/${app.id}`}> 
+                                                    Reschedule Appointment
+                                                </a>
+
+                                            </li>
                                             <li><a class="dropdown-item font-display text-uppercase small py-2" href="#" onClick=${() => this.cancelAppointment(app.id)}>Cancel Appointment</a></li>
                                         </ul>
                                     </div>

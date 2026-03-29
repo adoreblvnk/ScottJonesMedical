@@ -25,6 +25,16 @@ try {
 
 // Simple Router
 $route = isset($_GET['route']) ? rtrim($_GET['route'], '/') : 'home';
+// Extract dynamic segment for routes like patient/reschedule/{id}
+// e.g. route = "patient/reschedule/42" → base = "patient/reschedule", param = "42"
+$routeParts = explode('/', $route);
+$GLOBALS['routeParam'] = null;
+ 
+// Check if last segment is numeric (a dynamic ID)
+if (count($routeParts) > 1 && ctype_digit(end($routeParts))) {
+    $GLOBALS['routeParam'] = array_pop($routeParts);
+    $route = implode('/', $routeParts); // "patient/reschedule"
+}
 
 // Handle routing
 switch ($route) {
@@ -43,6 +53,11 @@ switch ($route) {
         $controller = new AuthController($db);
         $controller->login();
         break;
+    case 'reset-pwd':
+        require __DIR__ . '/../controllers/AuthController.php';
+        $controller = new AuthController($db);
+        $controller->register();
+        break;
     case 'register':
         $controller = new AuthController($db);
         $controller->register();
@@ -58,6 +73,10 @@ switch ($route) {
     case 'patient/book':
         $controller = new PatientController($db);
         $controller->book();
+        break;
+    case 'patient/reschedule':
+        $controller = new PatientController($db);
+        $controller->reschedule();
         break;
     case 'doctor/dashboard':
         $controller = new DoctorDashboardController($db);

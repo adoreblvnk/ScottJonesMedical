@@ -2,6 +2,12 @@
 // /views/patient-dashboard.php
 require_once __DIR__ . '/../includes/header.php';
 ?>
+<?php if (isset($_GET['success']) && $_GET['success'] === 'rescheduled'): ?>
+    <div class="alert alert-success border-brutal shadow-brutal">
+        Appointment successfully rescheduled.
+    </div>
+<?php endif; ?>
+
 
 <div class="container py-5">
     <div class="d-flex justify-content-between align-items-center mb-5">
