@@ -10,18 +10,26 @@ class DoctorController {
     public function __construct(private readonly PDO $db) {}
 
     public function index(): void {
-        // Fetch doctors and their clinics
+        $clinicId = $_GET['clinic'] ?? null;
+        
         $query = "
             SELECT d.id, u.full_name, d.specialty, d.bio, d.portrait_url, c.name as clinic_name
             FROM doctors d
             JOIN users u ON d.user_id = u.id
             JOIN clinics c ON d.clinic_id = c.id
-            ORDER BY c.name, u.full_name
         ";
+        $params = [];
+        
+        if ($clinicId && is_numeric($clinicId)) {
+            $query .= " WHERE c.id = :clinic_id ";
+            $params['clinic_id'] = (int)$clinicId;
+        }
+
+        $query .= " ORDER BY c.name, u.full_name";
         
         try {
             $stmt = $this->db->prepare($query);
-            $stmt->execute();
+            $stmt->execute($params);
             $doctors = $stmt->fetchAll();
             
             // Render the view

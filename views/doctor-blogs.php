@@ -1,0 +1,50 @@
+<?php require_once __DIR__ . '/../includes/header.php'; ?>
+
+<main class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="display-5" style="font-family: 'Cabinet Grotesk', sans-serif;">Manage Blogs</h1>
+        <div>
+            <a href="/doctor/dashboard" class="btn btn-outline-dark fw-bold me-2" style="border-radius: 0; border: 2px solid #121212;">Back to Dashboard</a>
+            <a href="/doctor/blogs/add" class="btn fw-bold" style="background: #E63946; color: #fff; border-radius: 0; border: 2px solid #121212;">Write New Post</a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <?php if (empty($blogs)): ?>
+                <div class="p-4 border text-center" style="border: 2px solid #121212 !important; box-shadow: 4px 4px 0 #121212; background: #F4F4F0;">
+                    <p class="mb-0 fw-bold">You haven't published any blogs yet.</p>
+                </div>
+            <?php else: ?>
+                <div class="table-responsive border" style="border: 2px solid #121212 !important; box-shadow: 4px 4px 0 #121212;">
+                    <table class="table table-bordered mb-0" style="border-color: #121212;">
+                        <thead class="table-dark" style="background: #121212; color: #F4F4F0;">
+                            <tr>
+                                <th>Title</th>
+                                <th>Published Date</th>
+                                <th class="text-end">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php foreach ($blogs as $blog): ?>
+                                <tr>
+                                    <td class="fw-bold align-middle"><?= htmlspecialchars($blog['title']) ?></td>
+                                    <td class="align-middle"><?= htmlspecialchars(date('M j, Y', strtotime($blog['created_at']))) ?></td>
+                                    <td class="text-end align-middle">
+                                        <a href="/doctor/blogs/edit/<?= $blog['id'] ?>" class="btn btn-sm btn-outline-dark fw-bold" style="border-radius: 0; border: 2px solid #121212;">Edit</a>
+                                        <form action="/api/doctor/blogs/delete" method="POST" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this post?');">
+                                            <input type="hidden" name="id" value="<?= $blog['id'] ?>">
+                                            <button type="submit" class="btn btn-sm fw-bold" style="background: #E63946; color: #fff; border-radius: 0; border: 2px solid #121212;">Delete</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                </div>
+            <?php endif; ?>
+        </div>
+    </div>
+</main>
+
+<?php require_once __DIR__ . '/../includes/footer.php'; ?>

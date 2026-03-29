@@ -14,6 +14,7 @@ services:
       - DB_USER=${DB_USER:-root}
       - DB_PASS=${DB_PASS}
       - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - GOOGLE_MAPS_API_KEY=${GOOGLE_MAPS_API_KEY}
       - SMTP_HOST=${SMTP_HOST:-mailpit}
       - SMTP_PORT=${SMTP_PORT:-1025}
     command: bash -c "composer install && apache2-foreground"

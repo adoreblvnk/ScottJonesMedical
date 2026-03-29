@@ -36,7 +36,13 @@
                 <div class="collapse navbar-collapse" id="navbarNav">
                     <ul class="navbar-nav ms-auto">
                         <li class="nav-item">
+                            <a class="nav-link fw-bold text-uppercase" href="/clinics">Clinics</a>
+                        </li>
+                        <li class="nav-item">
                             <a class="nav-link fw-bold text-uppercase" href="/directory">Our Specialists</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link fw-bold text-uppercase" href="/blog">Blog</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link fw-bold text-uppercase text-accent" href="/ai-matcher">AI Matcher</a>

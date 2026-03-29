@@ -9,6 +9,8 @@ use Sjm\Controllers\DoctorController;
 use Sjm\Controllers\DoctorDashboardController;
 use Sjm\Controllers\AppointmentController;
 use Sjm\Controllers\AIService;
+use Sjm\Controllers\BlogController;
+use Sjm\Controllers\ClinicController;
 
 // Initialize Database
 $database = new Database();
@@ -41,6 +43,30 @@ switch ($route) {
     case 'home':
     case '':
         require __DIR__ . '/../views/home.php';
+        break;
+    case 'blog':
+        $controller = new BlogController($db);
+        $controller->index();
+        break;
+    case 'doctor/blogs':
+        $controller = new BlogController($db);
+        $controller->doctorIndex();
+        break;
+    case 'doctor/blogs/add':
+        $controller = new BlogController($db);
+        $controller->add();
+        break;
+    case 'doctor/blogs/edit':
+        $controller = new BlogController($db);
+        $controller->edit();
+        break;
+    case 'api/doctor/blogs/delete':
+        $controller = new BlogController($db);
+        $controller->delete();
+        break;
+    case 'clinics':
+        $controller = new ClinicController($db);
+        $controller->index();
         break;
     case 'directory':
         $controller = new DoctorController($db);

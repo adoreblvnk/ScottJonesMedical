@@ -15,7 +15,10 @@ CREATE TABLE IF NOT EXISTS clinics (
     address TEXT NOT NULL,
     opening_time TIME NOT NULL,
     closing_time TIME NOT NULL,
-    image_url VARCHAR(255) NOT NULL
+    image_url VARCHAR(255) NOT NULL,
+    lat DECIMAL(10, 8),
+    lng DECIMAL(11, 8),
+    specialties VARCHAR(255)
 );
 
 CREATE TABLE IF NOT EXISTS doctors (
@@ -73,4 +76,14 @@ CREATE TABLE IF NOT EXISTS password_resets (
     token VARCHAR(64) NOT NULL UNIQUE,
     expires_at DATETIME NOT NULL,
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS blogs (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    doctor_id INT NOT NULL,
+    title VARCHAR(255) NOT NULL,
+    content TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (doctor_id) REFERENCES doctors(id) ON DELETE CASCADE
 );
