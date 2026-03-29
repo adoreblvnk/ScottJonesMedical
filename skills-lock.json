@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "skills": {
+    "developing-preact": {
+      "source": "oaustegard/claude-skills",
+      "sourceType": "github",
+      "computedHash": "f664013371f9eddeea4ae2e3def38b9b746bd255dd92c1c5f68c81d777aa3870"
+    },
+    "docker-expert": {
+      "source": "sickn33/antigravity-awesome-skills",
+      "sourceType": "github",
+      "computedHash": "51defa57449d1e7a3e51ae6444c111c4424cd47ed1fb96a3eb1dba0c17971c0d"
+    },
+    "industrial-brutalist-ui": {
+      "source": "leonxlnx/taste-skill",
+      "sourceType": "github",
+      "computedHash": "8fc355c4aadb7d29c53ca28bc41be3cd6eea765d121e3737c4dc2d0f90a8effa"
+    },
+    "php-best-practices": {
+      "source": "asyrafhussin/agent-skills",
+      "sourceType": "github",
+      "computedHash": "1b25a60572ddd8b206eaf68b067cde70a9d002df572de8fefda703532cecfdad"
+    }
+  }
+}
