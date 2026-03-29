@@ -110,6 +110,10 @@ switch ($route) {
         $controller = new DoctorDashboardController($db);
         $controller->cancelLeave();
         break;
+    case 'api/doctor/appointments/cancel':
+        $controller = new DoctorDashboardController($db);
+        $controller->cancelAppointment();
+        break;
     default:
         http_response_code(404);
         echo "404 Not Found";

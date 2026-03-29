@@ -230,6 +230,7 @@ label {
 
 .brutal-toast.success { border-color: var(--color-deep-forest); }
 .brutal-toast.error { border-color: var(--color-safety-vermilion); }
+.brutal-toast.info { border-color: var(--color-obsidian); }
 
 .brutal-toast-content {
     font-family: var(--font-display);
@@ -347,12 +348,19 @@ label {
 
 /* 2. Misuse of Underlining and Blue Links */
 .fc a {
-    color: var(--color-obsidian);
+    color: inherit;
     text-decoration: none !important;
 }
 .fc a:hover {
-    color: var(--color-safety-vermilion);
     text-decoration: none !important;
+}
+.fc .fc-col-header-cell-cushion, 
+.fc .fc-daygrid-day-number {
+    color: var(--color-obsidian);
+}
+.fc .fc-col-header-cell-cushion:hover, 
+.fc .fc-daygrid-day-number:hover {
+    color: var(--color-safety-vermilion);
 }
 
 /* 3. Awkward Alignment */
@@ -443,4 +451,78 @@ label {
 
 /* Fix for timeGrid (weekly) event clipping */
 /* Removed overflow-y: auto as we are moving to a strict single-line ellipsis approach */
+
+/* Redesigned Doctor Dashboard Classes */
+.doctor-flow-container {
+    animation: fadeIn 0.5s ease-out;
+}
+
+.stat-card {
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.bg-accent {
+    background-color: var(--color-safety-vermilion) !important;
+}
+
+.ops-section, .intel-section, .diagnostics-chart, .comms-log {
+    border: 3px solid var(--color-obsidian) !important;
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.3s ease-out forwards;
+}
+
+.intel-details label {
+    color: var(--color-obsidian);
+    opacity: 0.6;
+    letter-spacing: 0.05em;
+}
+
+.btn-brutal-danger {
+    background-color: var(--color-safety-vermilion);
+    color: white;
+}
+
+.btn-brutal-danger:hover {
+    background-color: var(--color-obsidian);
+    color: white;
+}
+
+.btn-brutal-dark {
+    background-color: var(--color-obsidian);
+    color: white;
+}
+
+.btn-brutal-dark:hover {
+    background-color: var(--color-safety-vermilion);
+    color: white;
+}
+
+/* Scrollbar for Intel Section */
+.intel-section .overflow-auto::-webkit-scrollbar {
+    width: 8px;
+}
+
+.intel-section .overflow-auto::-webkit-scrollbar-track {
+    background: var(--color-alabaster);
+    border-left: 2px solid var(--color-obsidian);
+}
+
+.intel-section .overflow-auto::-webkit-scrollbar-thumb {
+    background: var(--color-obsidian);
+}
+
+.intel-section .overflow-auto::-webkit-scrollbar-thumb:hover {
+    background: var(--color-safety-vermilion);
+}
+
+/* High Contrast Logs on Dark */
+.log-success { color: #90ee90; }
+.log-info { color: #add8e6; }
+.log-warning { color: #ffffe0; }
 

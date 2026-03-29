@@ -52,6 +52,7 @@ class AppointmentController {
                     'end' => $app['end'],
                     'title' => 'Booked',
                     'color' => '#121212',
+                    'textColor' => '#F4F4F0',
                     'extendedProps' => [
                         'isOwn' => $isOwn
                     ]
@@ -83,19 +84,22 @@ class AppointmentController {
 
         $input = json_decode(file_get_contents('php://input'), true);
         $doctorId = $input['doctor_id'] ?? null;
-        $startTime = $input['start_time'] ?? null;
+        $rawStartTime = $input['start_time'] ?? null;
         $reason = htmlspecialchars($input['reason'] ?? '');
         $notes = htmlspecialchars($input['notes'] ?? '');
         
-        if (!$doctorId || !$startTime || !$reason) {
+        if (!$doctorId || !$rawStartTime || !$reason) {
             echo json_encode(['success' => false, 'message' => 'Missing data (Reason is required)']);
             exit;
         }
 
-        // Calculate end time (30 mins later as per PRD)
-        $endTime = date('Y-m-d H:i:s', strtotime($startTime . ' +30 minutes'));
-
         try {
+            $startDateTime = new DateTime($rawStartTime);
+            $startTime = $startDateTime->format('Y-m-d H:i:s');
+            $endDateTime = clone $startDateTime;
+            $endDateTime->modify('+30 minutes');
+            $endTime = $endDateTime->format('Y-m-d H:i:s');
+
             $this->db->beginTransaction();
 
             // 1. Fetch Doctor Clinic Hours

@@ -42,6 +42,25 @@ class DoctorDashboardController {
         $stmt->execute([$doctor['id']]);
         $analytics = $stmt->fetchAll();
 
+        // Fetch Today's Appointments Count
+        $stmt = $this->db->prepare("
+            SELECT COUNT(*) 
+            FROM appointments 
+            WHERE doctor_id = ? AND status = 'booked' 
+            AND DATE(start_time) = CURDATE()
+        ");
+        $stmt->execute([$doctor['id']]);
+        $todayCount = $stmt->fetchColumn();
+
+        // Fetch Total Patient Count
+        $stmt = $this->db->prepare("
+            SELECT COUNT(DISTINCT patient_id) 
+            FROM appointments 
+            WHERE doctor_id = ?
+        ");
+        $stmt->execute([$doctor['id']]);
+        $patientCount = $stmt->fetchColumn();
+
         require __DIR__ . '/../../views/doctor-dashboard.php';
     }
 
@@ -93,6 +112,7 @@ class DoctorDashboardController {
                     'end' => $app['end'],
                     'title' => htmlspecialchars($app['patient_name']),
                     'color' => '#0B3B24', // Deep Forest green for doctor's view
+                    'textColor' => '#F4F4F0',
                     'extendedProps' => [
                         'type' => 'appointment',
                         'patient_id' => $app['patient_id'],
@@ -148,9 +168,64 @@ class DoctorDashboardController {
                 exit;
             }
 
+            // CHECK FOR CONFLICTING APPOINTMENTS (FIX BUG)
+            $stmt = $this->db->prepare("
+                SELECT COUNT(*) FROM appointments 
+                WHERE doctor_id = ? AND status != 'cancelled' 
+                AND (start_time < ? AND end_time > ?)
+            ");
+            $stmt->execute([$doctorId, $endDate, $startDate]);
+
+            if ($stmt->fetchColumn() > 0) {
+                echo json_encode(['success' => false, 'message' => 'You cannot mark leave while you have active appointments scheduled in this range.']);
+                exit;
+            }
+
             // Insert leave
             $stmt = $this->db->prepare("INSERT INTO doctor_leaves (doctor_id, leave_start_date, leave_end_date) VALUES (?, ?, ?)");
             $stmt->execute([$doctorId, $startDate, $endDate]);
+
+            echo json_encode(['success' => true]);
+        } catch (PDOException $e) {
+            echo json_encode(['success' => false, 'message' => 'Database error']);
+        }
+    }
+
+    public function cancelAppointment(): void {
+        header('Content-Type: application/json');
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !isset($_SESSION['user_id']) || $_SESSION['role'] !== 'doctor') {
+            echo json_encode(['success' => false, 'message' => 'Unauthorized']);
+            exit;
+        }
+
+        if (!Csrf::validateToken($_SERVER['HTTP_X_CSRF_TOKEN'] ?? null)) {
+            echo json_encode(['success' => false, 'message' => 'Invalid CSRF token.']);
+            exit;
+        }
+
+        $input = json_decode(file_get_contents('php://input'), true);
+        $appointmentId = $input['appointment_id'] ?? null;
+
+        if (!$appointmentId) {
+            echo json_encode(['success' => false, 'message' => 'Missing appointment ID']);
+            exit;
+        }
+
+        try {
+            $stmt = $this->db->prepare("SELECT id FROM doctors WHERE user_id = ?");
+            $stmt->execute([$_SESSION['user_id']]);
+            $doctorId = $stmt->fetchColumn();
+
+            // Check if appointment belongs to doctor
+            $stmt = $this->db->prepare("SELECT id FROM appointments WHERE id = ? AND doctor_id = ?");
+            $stmt->execute([$appointmentId, $doctorId]);
+            if (!$stmt->fetch()) {
+                echo json_encode(['success' => false, 'message' => 'Appointment not found or unauthorized.']);
+                exit;
+            }
+
+            $stmt = $this->db->prepare("UPDATE appointments SET status = 'cancelled' WHERE id = ?");
+            $stmt->execute([$appointmentId]);
 
             echo json_encode(['success' => true]);
         } catch (PDOException $e) {
