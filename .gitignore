@@ -27,3 +27,4 @@
 
 # ScottJonesMedical
 .env
+.playwright-mcp/

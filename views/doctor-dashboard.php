@@ -29,9 +29,13 @@ require_once __DIR__ . '/../includes/header.php';
     const doctor = <?= json_encode($doctor) ?>;
     const userName = <?= json_encode($userName) ?>;
     const analytics = <?= json_encode($analytics) ?>;
+    const stats = {
+        todayCount: <?= json_encode($todayCount) ?>,
+        patientCount: <?= json_encode($patientCount) ?>
+    };
 
     render(
-        html`<${DoctorDashboard} doctor=${doctor} userName=${userName} analytics=${analytics} />`, 
+        html`<${DoctorDashboard} doctor=${doctor} userName=${userName} analytics=${analytics} stats=${stats} />`, 
         document.getElementById('doctor-dashboard-app')
     );
 </script>
