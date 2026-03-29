@@ -9,15 +9,15 @@ require_once __DIR__ . '/../includes/header.php';
         </div>
     </div>
     <script>
-        // Auto-hide after 4 seconds
         setTimeout(() => {
             const toast = document.getElementById('reschedule-success');
-            toast.style.animation = 'fadeOut 0.5s forwards';
-            setTimeout(() => toast.remove(), 500); // remove from DOM
+            if (toast) {
+                toast.style.animation = 'fadeOut 0.5s forwards';
+                setTimeout(() => toast.remove(), 500);
+            }
         }, 4000);
     </script>
 <?php endif; ?>
-
 
 <div class="container py-5">
     <div class="d-flex justify-content-between align-items-center mb-5">

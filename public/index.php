@@ -98,6 +98,10 @@ switch ($route) {
         $controller = new AppointmentController($db);
         $controller->cancel();
         break;
+    case 'api/appointments/reschedule':
+        $controller = new AppointmentController($db);
+        $controller->reschedule();
+        break;
     case 'api/doctor/schedule':
         $controller = new DoctorDashboardController($db);
         $controller->getSchedule();

@@ -231,4 +231,129 @@ class AppointmentController {
             echo json_encode(['success' => false, 'message' => 'Database error']);
         }
     }
+
+    public function reschedule(): void {
+        header('Content-Type: application/json');
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            echo json_encode(['success' => false, 'message' => 'Invalid method']);
+            exit;
+        }
+
+        if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'patient') {
+            echo json_encode(['success' => false, 'message' => 'Unauthorized']);
+            exit;
+        }
+
+        if (!Csrf::validateToken($_SERVER['HTTP_X_CSRF_TOKEN'] ?? null)) {
+            echo json_encode(['success' => false, 'message' => 'Invalid CSRF token.']);
+            exit;
+        }
+
+        $input = json_decode(file_get_contents('php://input'), true);
+        $appointmentId = $input['appointment_id'] ?? null;
+        $rawNewStartTime = $input['new_start_time'] ?? null;
+
+        if (!$appointmentId || !$rawNewStartTime) {
+            echo json_encode(['success' => false, 'message' => 'Missing data']);
+            exit;
+        }
+
+        try {
+            $this->db->beginTransaction();
+
+            // 1. Fetch current appointment and doctor info
+            $stmt = $this->db->prepare("
+                SELECT a.id, a.start_time, a.doctor_id, c.opening_time, c.closing_time, a.status
+                FROM appointments a
+                JOIN doctors d ON a.doctor_id = d.id
+                JOIN clinics c ON d.clinic_id = c.id
+                WHERE a.id = ? AND a.patient_id = ? AND a.status != 'cancelled'
+                FOR UPDATE
+            ");
+            $stmt->execute([$appointmentId, $_SESSION['user_id']]);
+            $app = $stmt->fetch();
+
+            if (!$app) {
+                throw new Exception("Appointment not found or already cancelled.");
+            }
+
+            // 2. 24-hour check for current appointment
+            $now = new DateTime();
+            $currentStart = new DateTime($app['start_time']);
+            $diffCurrent = ($currentStart->getTimestamp() - $now->getTimestamp()) / 3600;
+            if ($diffCurrent < 24) {
+                throw new Exception("Appointments cannot be rescheduled within 24 hours of the scheduled time.");
+            }
+
+            // 3. Prepare new times
+            $newStartDT = new DateTime($rawNewStartTime);
+            $newEndDT = clone $newStartDT;
+            $newEndDT->modify('+30 minutes');
+            $newStartFmt = $newStartDT->format('Y-m-d H:i:s');
+            $newEndFmt = $newEndDT->format('Y-m-d H:i:s');
+
+            // 4. 24-hour check for new appointment
+            $diffNew = ($newStartDT->getTimestamp() - $now->getTimestamp()) / 3600;
+            if ($diffNew < 24) {
+                throw new Exception("New appointment time must be at least 24 hours from now.");
+            }
+
+            // 5. Operating hours check
+            if ($newStartDT->format('w') == 0) {
+                throw new Exception("Clinic is closed on Sundays.");
+            }
+            $newTime = $newStartDT->format('H:i:s');
+            $newEndTime = $newEndDT->format('H:i:s');
+            if ($newTime < $app['opening_time'] || $newEndTime > $app['closing_time']) {
+                throw new Exception("New time must be within clinic operating hours.");
+            }
+
+            // 6. Check doctor availability (overlap)
+            $stmt = $this->db->prepare("
+                SELECT COUNT(*) FROM appointments
+                WHERE doctor_id = ? AND status != 'cancelled' AND id != ?
+                AND (start_time < ? AND end_time > ?)
+            ");
+            $stmt->execute([$app['doctor_id'], $appointmentId, $newEndFmt, $newStartFmt]);
+            if ($stmt->fetchColumn() > 0) {
+                throw new Exception("The selected slot is already booked.");
+            }
+
+            // 7. Check if doctor is on leave
+            $stmt = $this->db->prepare("
+                SELECT COUNT(*) FROM doctor_leaves
+                WHERE doctor_id = ?
+                AND (? < leave_end_date AND ? > leave_start_date)
+            ");
+            $stmt->execute([$app['doctor_id'], $newStartFmt, $newEndFmt]);
+            if ($stmt->fetchColumn() > 0) {
+                throw new Exception("The doctor is on leave during the selected time.");
+            }
+
+            // 8. Check patient overlap
+            $stmt = $this->db->prepare("
+                SELECT COUNT(*) FROM appointments
+                WHERE patient_id = ? AND status != 'cancelled' AND id != ?
+                AND (start_time < ? AND end_time > ?)
+            ");
+            $stmt->execute([$_SESSION['user_id'], $appointmentId, $newEndFmt, $newStartFmt]);
+            if ($stmt->fetchColumn() > 0) {
+                throw new Exception("You already have another appointment scheduled at this time.");
+            }
+
+            // 9. Update appointment
+            $stmt = $this->db->prepare("
+                UPDATE appointments
+                SET start_time = ?, end_time = ?, status = 'rescheduled'
+                WHERE id = ?
+            ");
+            $stmt->execute([$newStartFmt, $newEndFmt, $appointmentId]);
+
+            $this->db->commit();
+            echo json_encode(['success' => true]);
+        } catch (Exception $e) {
+            $this->db->rollBack();
+            echo json_encode(['success' => false, 'message' => $e->getMessage()]);
+        }
+    }
 }
