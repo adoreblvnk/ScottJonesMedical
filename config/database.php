@@ -2,11 +2,22 @@
 // /config/database.php
 
 class Database {
-    private $host = 'db'; // Docker service name
-    private $db_name = 'scott_jones_medical';
-    private $username = 'root';
-    private $password = 'root';
+    private $host;
+    private $db_name;
+    private $username;
+    private $password;
     private $conn;
+
+    public function __construct() {
+        $this->host = getenv('DB_HOST');
+        $this->db_name = getenv('DB_NAME');
+        $this->username = getenv('DB_USER');
+        $this->password = getenv('DB_PASS');
+
+        if (!$this->host || !$this->db_name || !$this->username || !$this->password) {
+            throw new Exception('Missing required database environment variables: DB_HOST, DB_NAME, DB_USER, DB_PASS');
+        }
+    }
 
     public function getConnection() {
         $this->conn = null;
