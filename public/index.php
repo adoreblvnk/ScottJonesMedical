@@ -1,8 +1,8 @@
 <?php
 // /public/index.php
 require_once __DIR__ . '/../vendor/autoload.php';
-require_once __DIR__ . '/../config/database.php';
 
+use Sjm\Config\Database;
 use Sjm\Controllers\AuthController;
 use Sjm\Controllers\PatientController;
 use Sjm\Controllers\DoctorController;

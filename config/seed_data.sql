@@ -10,6 +10,9 @@ FROM (
 LEFT JOIN clinics c ON c.name = s.name
 WHERE c.id IS NULL;
 
+
+-- doctor password: doctor123
+-- patient password: patient123
 INSERT INTO users (role, full_name, email, password_hash)
 SELECT s.role, s.full_name, s.email, s.password_hash
 FROM (

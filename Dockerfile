@@ -3,9 +3,13 @@ FROM php:8.2-apache
 RUN apt-get update && apt-get install -y \
     unzip \
     libzip-dev \
+    git \
  && docker-php-ext-install pdo pdo_mysql zip \
  && a2enmod rewrite \
  && rm -rf /var/lib/apt/lists/*
+
+# Install Composer
+COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
 ENV APACHE_DOCUMENT_ROOT /var/www/html/public
 RUN sed -ri \
