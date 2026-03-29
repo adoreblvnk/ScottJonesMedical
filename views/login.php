@@ -52,7 +52,8 @@ require_once __DIR__ . '/../includes/header.php';
         </script>
         
         <div class="mt-4 text-center border-top-brutal pt-3">
-            <p class="font-body mb-0">Don't have an account? <a href="/register" class="text-accent fw-bold text-decoration-none">Register here</a></p>
+            <p class="font-body mb-0"><a href="/forgot-pwd" class="text-accent fw-bold text-decoration-none">Forgot your password?</a></p>
+            <p class="font-body mb-0 mt-2">Don't have an account? <a href="/register" class="text-accent fw-bold text-decoration-none">Register here</a></p>
         </div>
 
     </div>

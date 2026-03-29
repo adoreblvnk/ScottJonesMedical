@@ -53,10 +53,13 @@ switch ($route) {
         $controller = new AuthController($db);
         $controller->login();
         break;
-    case 'reset-pwd':
-        require __DIR__ . '/../controllers/AuthController.php';
+    case 'forgot-pwd':
         $controller = new AuthController($db);
-        $controller->register();
+        $controller->forgotPwd();
+        break;
+    case 'reset-pwd':
+        $controller = new AuthController($db);
+        $controller->resetPwd();
         break;
     case 'register':
         $controller = new AuthController($db);
