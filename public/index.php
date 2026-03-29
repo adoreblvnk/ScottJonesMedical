@@ -107,6 +107,18 @@ switch ($route) {
         $controller = new PatientController($db);
         $controller->reschedule();
         break;
+    case 'patient/profile':
+        $controller = new PatientController($db);
+        $controller->profile();
+        break;
+    case 'patient/profile/update':
+        $controller = new PatientController($db);
+        $controller->updateProfile();
+        break;
+    case 'patient/profile/delete':
+        $controller = new PatientController($db);
+        $controller->deleteAccount();
+        break;
     case 'doctor/dashboard':
         $controller = new DoctorDashboardController($db);
         $controller->dashboard();

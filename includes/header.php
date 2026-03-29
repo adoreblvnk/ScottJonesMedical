@@ -48,13 +48,18 @@
                             <a class="nav-link fw-bold text-uppercase text-accent" href="/ai-matcher">AI Matcher</a>
                         </li>
                         <?php if(isset($_SESSION['user_id'])): ?>
-                            <li class="nav-item">
-                                <?php if($_SESSION['role'] === 'patient'): ?>
+                            <?php if($_SESSION['role'] === 'patient'): ?>
+                                <li class="nav-item">
                                     <a class="nav-link fw-bold text-uppercase" href="/patient/dashboard">Dashboard</a>
-                                <?php elseif($_SESSION['role'] === 'doctor'): ?>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link fw-bold text-uppercase" href="/patient/profile">My Profile</a>
+                                </li>
+                            <?php elseif($_SESSION['role'] === 'doctor'): ?>
+                                <li class="nav-item">
                                     <a class="nav-link fw-bold text-uppercase" href="/doctor/dashboard">Dashboard</a>
-                                <?php endif; ?>
-                            </li>
+                                </li>
+                            <?php endif; ?>
                             <li class="nav-item">
                                 <a class="nav-link fw-bold text-uppercase" href="/logout">Logout</a>
                             </li>

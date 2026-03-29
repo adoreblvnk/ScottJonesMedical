@@ -1,5 +1,14 @@
 # Scott Jones Medical Clinic
 
+## Deployment Reset + GCE CI/CD Guide
+
+See [FRESH_SLATE_GCE_DEPLOYMENT_GUIDE.md](FRESH_SLATE_GCE_DEPLOYMENT_GUIDE.md) for a complete walkthrough to:
+
+- purge old lab resources and state
+- rebuild a clean GCE VM
+- configure GitHub Secrets for `.github/workflows/deploy-gce.yml`
+- run and verify first deployment
+
 ## Development Guide
 
 ```bash
@@ -11,3 +20,4 @@ docker compose logs -f web_app # view logs
 docker compose exec -e MYSQL_PWD=$DB_PASS db mysqldump -u root scott_jones_medical # Print (dump) database (same password as .env)
 docker compose down -v --remove-orphans # Reset everything (delete volumes)
 ```
+ssh -N -L 8025:localhost:8025 USER@EXTERNAL_IP

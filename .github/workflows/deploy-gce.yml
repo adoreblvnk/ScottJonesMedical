@@ -1,0 +1,61 @@
+name: Deploy to GCP Compute Engine
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Copy app files to VM
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.GCP_VM_HOST }}
+          username: ${{ secrets.GCP_VM_USER }}
+          key: ${{ secrets.GCP_SSH_PRIVATE_KEY }}
+          port: ${{ secrets.GCP_VM_PORT != '' && secrets.GCP_VM_PORT || '22' }}
+          source: Dockerfile,docker-compose.yml,composer.json,composer.lock,public,src,views,includes,config,.env.example
+          target: ${{ secrets.GCP_DEPLOY_PATH }}
+          overwrite: true
+
+      - name: Deploy on VM
+        uses: appleboy/ssh-action@v1.0.3
+        env:
+          DEPLOY_PATH: ${{ secrets.GCP_DEPLOY_PATH }}
+          PROD_ENV_FILE: ${{ secrets.PROD_ENV_FILE }}
+        with:
+          host: ${{ secrets.GCP_VM_HOST }}
+          username: ${{ secrets.GCP_VM_USER }}
+          key: ${{ secrets.GCP_SSH_PRIVATE_KEY }}
+          port: ${{ secrets.GCP_VM_PORT != '' && secrets.GCP_VM_PORT || '22' }}
+          script_stop: true
+          envs: DEPLOY_PATH,PROD_ENV_FILE
+          script: |
+            set -eu
+
+            mkdir -p "$DEPLOY_PATH"
+            cd "$DEPLOY_PATH"
+
+            # Update runtime environment variables on every deploy.
+            if [ -n "$PROD_ENV_FILE" ]; then
+              printf '%s\n' "$PROD_ENV_FILE" > .env
+            fi
+
+            docker compose up -d --build --remove-orphans
+
+            # Keep disk usage under control on long-lived VMs.
+            docker image prune -af --filter "until=72h" || true
