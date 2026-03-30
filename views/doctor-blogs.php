@@ -1,11 +1,11 @@
 <?php require_once __DIR__ . '/../includes/header.php'; ?>
 
-<main class="container py-5">
+<div class="container py-5">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h1 class="display-5" style="font-family: 'Cabinet Grotesk', sans-serif;">Manage Blogs</h1>
         <div>
-            <a href="/doctor/dashboard" class="btn btn-outline-dark fw-bold me-2" style="border-radius: 0; border: 2px solid #121212;">Back to Dashboard</a>
-            <a href="/doctor/blogs/add" class="btn fw-bold" style="background: #E63946; color: #fff; border-radius: 0; border: 2px solid #121212;">Write New Post</a>
+            <a href="/doctor/dashboard" class="btn-brutal me-2 text-decoration-none">Back to Dashboard</a>
+            <a href="/doctor/blogs/add" class="btn-brutal btn-brutal-primary text-decoration-none">Write New Post</a>
         </div>
     </div>
 
@@ -31,10 +31,10 @@
                                     <td class="fw-bold align-middle"><?= htmlspecialchars($blog['title']) ?></td>
                                     <td class="align-middle"><?= htmlspecialchars(date('M j, Y', strtotime($blog['created_at']))) ?></td>
                                     <td class="text-end align-middle">
-                                        <a href="/doctor/blogs/edit/<?= $blog['id'] ?>" class="btn btn-sm btn-outline-dark fw-bold" style="border-radius: 0; border: 2px solid #121212;">Edit</a>
+                                        <a href="/doctor/blogs/edit/<?= $blog['id'] ?>" class="btn-brutal me-2 text-decoration-none p-1 border-0 shadow-none d-inline-block" style="border: 2px solid #121212 !important; font-size: 0.8rem;">Edit</a>
                                         <form action="/api/doctor/blogs/delete" method="POST" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this post?');">
                                             <input type="hidden" name="id" value="<?= $blog['id'] ?>">
-                                            <button type="submit" class="btn btn-sm fw-bold" style="background: #E63946; color: #fff; border-radius: 0; border: 2px solid #121212;">Delete</button>
+                                            <button type="submit" class="btn-brutal btn-brutal-primary p-1 border-0 shadow-none d-inline-block" style="border: 2px solid #121212 !important; font-size: 0.8rem;">Delete</button>
                                         </form>
                                     </td>
                                 </tr>
@@ -45,6 +45,6 @@
             <?php endif; ?>
         </div>
     </div>
-</main>
+</div>
 
 <?php require_once __DIR__ . '/../includes/footer.php'; ?>

@@ -6,7 +6,7 @@ require_once __DIR__ . '/../includes/header.php';
 <div class="container py-5 d-flex justify-content-center align-items-center" style="min-height: 70vh;">
     <div class="border-brutal shadow-brutal bg-white p-5" style="max-width: 500px; width: 100%;">
         <div class="text-center mb-4">
-            <h2 class="font-display">Welcome <span class="text-accent">Back</span></h2>
+            <h1 class="font-display h2">Welcome <span class="text-accent">Back</span></h1>
             <p class="font-body">Secure access to your health portal.</p>
         </div>
 
@@ -25,12 +25,12 @@ require_once __DIR__ . '/../includes/header.php';
         <form action="/login" method="POST">
             <div class="mb-4">
                 <label for="email">Email Address</label>
-                <input type="email" name="email" id="email" class="form-control form-control-brutal w-100" required autofocus>
+                <input type="email" name="email" id="email" class="form-control form-control-brutal w-100" autocomplete="email" required autofocus>
             </div>
             <div class="mb-4">
                 <label for="password">Password</label>
                 <div class="password-wrapper">
-                    <input type="password" name="password" id="password" class="form-control form-control-brutal w-100" required>
+                    <input type="password" name="password" id="password" class="form-control form-control-brutal w-100" autocomplete="current-password" required>
                     <button type="button" class="password-toggle" onclick="togglePassword('password')">Show</button>
                 </div>
             </div>

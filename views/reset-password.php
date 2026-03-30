@@ -6,7 +6,7 @@ require_once __DIR__ . '/../includes/header.php';
 <div class="container py-5 d-flex justify-content-center align-items-center" style="min-height: 70vh;">
     <div class="border-brutal shadow-brutal bg-white p-5" style="max-width: 500px; width: 100%;">
         <div class="text-center mb-4">
-            <h2 class="font-display">Create <span class="text-accent">New Password</span></h2>
+            <h1 class="font-display h2">Create <span class="text-accent">New Password</span></h1>
             <p class="font-body">Enter your new password below.</p>
         </div>
 
@@ -34,7 +34,7 @@ require_once __DIR__ . '/../includes/header.php';
                     <div class="mb-4">
                         <label for="password">New Password</label>
                         <div class="password-wrapper">
-                            <input type="password" name="password" id="password" class="form-control form-control-brutal w-100" required autofocus>
+                            <input type="password" name="password" id="password" class="form-control form-control-brutal w-100" autocomplete="new-password" required autofocus>
                             <button type="button" class="password-toggle" onclick="togglePassword('password')">Show</button>
                         </div>
                         <small class="form-text text-muted">Minimum 8 characters, must contain at least one uppercase letter, one lowercase letter, one number, and one special character.</small>
@@ -42,7 +42,7 @@ require_once __DIR__ . '/../includes/header.php';
                     <div class="mb-4">
                         <label for="confirm_password">Confirm New Password</label>
                         <div class="password-wrapper">
-                            <input type="password" name="confirm_password" id="confirm_password" class="form-control form-control-brutal w-100" required>
+                            <input type="password" name="confirm_password" id="confirm_password" class="form-control form-control-brutal w-100" autocomplete="new-password" required>
                             <button type="button" class="password-toggle" onclick="togglePassword('confirm_password')">Show</button>
                         </div>
                     </div>

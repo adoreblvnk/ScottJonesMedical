@@ -6,7 +6,7 @@ require_once __DIR__ . '/../includes/header.php';
 <div class="container py-5 d-flex justify-content-center align-items-center" style="min-height: 70vh;">
     <div class="border-brutal shadow-brutal bg-white p-5" style="max-width: 500px; width: 100%;">
         <div class="text-center mb-4">
-            <h2 class="font-display">Reset <span class="text-accent">Password</span></h2>
+            <h1 class="font-display h2">Reset <span class="text-accent">Password</span></h1>
             <p class="font-body">Enter your email to receive a reset link.</p>
         </div>
 
@@ -25,7 +25,7 @@ require_once __DIR__ . '/../includes/header.php';
         <form action="/forgot-pwd" method="POST">
             <div class="mb-4">
                 <label for="email">Email Address</label>
-                <input type="email" name="email" id="email" class="form-control form-control-brutal w-100" required autofocus>
+                <input type="email" name="email" id="email" class="form-control form-control-brutal w-100" autocomplete="email" required autofocus>
             </div>
             <button type="submit" class="btn-brutal btn-brutal-primary w-100 text-center">Send Reset Link</button>
         </form>

@@ -1,6 +1,6 @@
 <?php require_once __DIR__ . '/../includes/header.php'; ?>
 
-<main class="container py-5">
+<div class="container py-5">
     <div class="row">
         <div class="col-md-8 mx-auto">
             <h1 class="display-5 mb-4" style="font-family: 'Cabinet Grotesk', sans-serif;">
@@ -23,14 +23,14 @@
                 </div>
                 
                 <div class="d-flex justify-content-between">
-                    <a href="/doctor/blogs" class="btn btn-outline-dark fw-bold" style="border-radius: 0; border: 2px solid #121212; padding: 0.5rem 1.5rem;">Cancel</a>
-                    <button type="submit" class="btn fw-bold" style="background: #E63946; color: #fff; border-radius: 0; border: 2px solid #121212; padding: 0.5rem 1.5rem;">
+                    <a href="/doctor/blogs" class="btn-brutal text-decoration-none">Cancel</a>
+                    <button type="submit" class="btn-brutal btn-brutal-primary">
                         <?= isset($blog) ? 'Update Post' : 'Publish Post' ?>
                     </button>
                 </div>
             </form>
         </div>
     </div>
-</main>
+</div>
 
 <?php require_once __DIR__ . '/../includes/footer.php'; ?>

@@ -1,7 +1,7 @@
     </main>
     <footer class="border-top-brutal py-5 mt-5">
         <div class="container text-center">
-            <h3 class="font-display text-uppercase mb-4">Scott Jones Medical</h3>
+            <h2 class="font-display text-uppercase h3 mb-4">Scott Jones Medical</h2>
             <p class="font-body fs-5">&copy; <?= date('Y') ?> Scott Jones Medical Group. All rights reserved.</p>
         </div>
     </footer>

@@ -23,7 +23,7 @@ require_once __DIR__ . '/../includes/header.php';
     <div class="d-flex justify-content-between align-items-center mb-5">
         <h1 class="font-display">Patient <span class="text-accent">Dashboard</span></h1>
         <div>
-            <a href="/patient/profile" class="btn btn-outline-dark fw-bold me-3" style="border-radius: 0; border: 2px solid #121212;">My Profile</a>
+            <a href="/patient/profile" class="btn-brutal me-3 text-decoration-none">My Profile</a>
             <a href="/directory" class="btn-brutal btn-brutal-primary">Book New Consultation</a>
         </div>
     </div>

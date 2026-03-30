@@ -1,4 +1,5 @@
 import { h } from 'preact';
+import { useState, useMemo } from 'preact/hooks';
 import htm from 'htm';
 
 const html = htm.bind(h);
@@ -25,8 +26,61 @@ export const DoctorCard = ({ doctor, isPatient }) => html`
     </div>
 `;
 
-export const DoctorDirectory = ({ doctors, isPatient }) => html`
-    <div class="row g-4">
-        ${doctors.map(doc => html`<${DoctorCard} doctor=${doc} isPatient=${isPatient} />`)}
-    </div>
-`;
+export const DoctorDirectory = ({ doctors, isPatient }) => {
+    const [searchQuery, setSearchQuery] = useState('');
+    const [selectedSpecialty, setSelectedSpecialty] = useState('');
+
+    const specialties = useMemo(() => {
+        const specs = new Set(doctors.map(d => d.specialty));
+        return Array.from(specs).sort();
+    }, [doctors]);
+
+    const filteredDoctors = useMemo(() => {
+        return doctors.filter(doc => {
+            const matchesName = doc.full_name.toLowerCase().includes(searchQuery.toLowerCase());
+            const matchesSpecialty = selectedSpecialty ? doc.specialty === selectedSpecialty : true;
+            return matchesName && matchesSpecialty;
+        });
+    }, [doctors, searchQuery, selectedSpecialty]);
+
+    return html`
+        <div>
+            <div class="mb-5 p-4 border shadow-brutal" style="background: #F4F4F0; border: 2px solid #121212 !important;">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label for="doctorSearch" class="form-label fw-bold">Search (Name)</label>
+                        <input 
+                            type="text" 
+                            class="form-control" 
+                            id="doctorSearch" 
+                            placeholder="e.g., Dr. Smith" 
+                            value=${searchQuery} 
+                            onInput=${e => setSearchQuery(e.target.value)} 
+                            style="border: 2px solid #121212; border-radius: 0;"
+                        />
+                    </div>
+                    <div class="col-md-6">
+                        <label for="doctorSpecialty" class="form-label fw-bold">Specialty</label>
+                        <select 
+                            class="form-select" 
+                            id="doctorSpecialty" 
+                            value=${selectedSpecialty} 
+                            onChange=${e => setSelectedSpecialty(e.target.value)} 
+                            style="border: 2px solid #121212; border-radius: 0;"
+                        >
+                            <option value="">Any Specialty</option>
+                            ${specialties.map(spec => html`<option value="${spec}">${spec}</option>`)}
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4" aria-live="polite">
+                ${filteredDoctors.length > 0 
+                    ? filteredDoctors.map(doc => html`<${DoctorCard} doctor=${doc} isPatient=${isPatient} />`)
+                    : html`<div class="col-12"><p class="text-center fw-bold mt-4" style="font-family: 'Instrument Serif', serif; font-size: 1.5rem;">No specialists found matching your criteria.</p></div>`
+                }
+            </div>
+        </div>
+    `;
+};

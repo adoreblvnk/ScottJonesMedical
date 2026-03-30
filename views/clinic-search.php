@@ -3,37 +3,20 @@ require_once __DIR__ . '/../includes/header.php';
 // Clinic data is now passed from ClinicController as $clinics
 ?>
 
-<main class="container py-5" aria-labelledby="clinics-heading">
+<div class="container py-5" aria-labelledby="clinics-heading">
     <h1 id="clinics-heading" class="mb-4 display-4" style="font-family: 'Cabinet Grotesk', sans-serif;">Our Clinics</h1>
     
     <div class="row">
         <div class="col-lg-4 mb-4">
-            <!-- No-JS fallback form -->
-            <form action="/clinics" method="GET" class="p-4 border" style="border: 2px solid #121212 !important; box-shadow: 4px 4px 0 #121212; background: #F4F4F0;" aria-label="Search Clinics">
-                <div class="mb-3">
-                    <label for="search" class="form-label fw-bold">Search (Name or Address)</label>
-                    <input type="text" class="form-control" id="search" name="search" placeholder="e.g., Downtown" style="border: 2px solid #121212; border-radius: 0;">
-                </div>
-                <div class="mb-3">
-                    <label for="specialty" class="form-label fw-bold">Specialty</label>
-                    <select class="form-select" id="specialty" name="specialty" style="border: 2px solid #121212; border-radius: 0;">
-                        <option value="">Any Specialty</option>
-                        <option value="cardiology">Cardiology</option>
-                        <option value="pediatrics">Pediatrics</option>
-                    </select>
-                </div>
-                <button type="submit" class="btn w-100 fw-bold" style="background: #E63946; color: #fff; border: 2px solid #121212; border-radius: 0;">Search Clinics</button>
-            </form>
-
-            <div class="clinic-list mt-4">
+            <div class="clinic-list">
                 <?php foreach ($clinics as $clinic): ?>
                 <div class="clinic-card p-3 mb-3 border" data-id="<?= $clinic['id'] ?>" data-lat="<?= $clinic['lat'] ?>" data-lng="<?= $clinic['lng'] ?>" style="border: 2px solid #121212 !important; box-shadow: 4px 4px 0 #121212; background: #fff; cursor: pointer;">
                     <img src="/images/<?= htmlspecialchars($clinic['image']) ?>" alt="<?= htmlspecialchars($clinic['name']) ?> exterior view" class="img-fluid mb-3 border" style="border: 2px solid #121212 !important; width: 100%; height: 200px; object-fit: cover;">
-                    <h3 class="h5 fw-bold"><?= htmlspecialchars($clinic['name']) ?></h3>
+                    <h2 class="h5 fw-bold"><?= htmlspecialchars($clinic['name']) ?></h2>
                     <p class="mb-1"><i class="bi bi-geo-alt"></i> <?= htmlspecialchars($clinic['address']) ?></p>
                     <p class="mb-1"><i class="bi bi-clock"></i> <?= htmlspecialchars($clinic['hours']) ?></p>
                     <p class="mb-2"><i class="bi bi-star"></i> <?= htmlspecialchars($clinic['specialties']) ?></p>
-                    <a href="/directory?clinic=<?= $clinic['id'] ?>" class="btn btn-sm btn-outline-dark w-100 fw-bold" style="border-radius: 0;">View Doctors</a>
+                    <a href="/directory?clinic=<?= $clinic['id'] ?>" class="btn-brutal w-100 text-decoration-none text-center d-inline-block">View Doctors</a>
                     <a href="https://www.google.com/maps/search/?api=1&query=<?= urlencode($clinic['name'] . ' ' . $clinic['address']) ?>" target="_blank" class="mt-2 d-block text-center" style="color: #E63946; font-weight: bold; text-decoration: underline;" aria-label="Open <?= htmlspecialchars($clinic['name']) ?> in Google Maps">Open in Google Maps</a>
                 </div>
                 <?php endforeach; ?>
@@ -44,7 +27,7 @@ require_once __DIR__ . '/../includes/header.php';
             <div id="map" class="border w-100" style="height: 600px; border: 2px solid #121212 !important; box-shadow: 4px 4px 0 #121212;" aria-label="Map of Clinics" role="region"></div>
         </div>
     </div>
-</main>
+</div>
 
 <script>
 // Prevent heavy maps if requested
@@ -75,7 +58,7 @@ function initMap() {
     document.querySelectorAll('.clinic-card').forEach(card => {
         const lat = parseFloat(card.dataset.lat);
         const lng = parseFloat(card.dataset.lng);
-        const title = card.querySelector('h3').innerText;
+        const title = card.querySelector('h2').innerText;
         
         const marker = new google.maps.Marker({
             position: { lat, lng },

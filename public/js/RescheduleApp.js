@@ -37,6 +37,10 @@ export default class RescheduleApp extends Component {
                 center: 'title',
                 right: 'timeGridWeek,timeGridDay'
             },
+            buttonHints: {
+                prev: 'Previous',
+                next: 'Next'
+            },
             businessHours: {
                 daysOfWeek: [ 1, 2, 3, 4, 5, 6 ],
                 startTime: clinicHours.opening_time,

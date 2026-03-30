@@ -2,7 +2,7 @@
 require_once __DIR__ . '/../includes/header.php';
 ?>
 
-<main class="container py-5" aria-labelledby="blog-heading">
+<div class="container py-5" aria-labelledby="blog-heading">
     <h1 id="blog-heading" class="mb-4 display-4" style="font-family: 'Cabinet Grotesk', sans-serif;">Health & Wellness Insights</h1>
     <div class="row">
         <div class="col-md-8 mx-auto">
@@ -23,7 +23,7 @@ require_once __DIR__ . '/../includes/header.php';
             <?php endif; ?>
         </div>
     </div>
-</main>
+</div>
 
 <style>
     @media (prefers-reduced-motion: reduce) {

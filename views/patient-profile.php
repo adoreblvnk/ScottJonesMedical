@@ -8,7 +8,7 @@ require_once __DIR__ . '/../includes/header.php';
         <div class="col-lg-8">
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <h1 class="font-display">My <span class="text-accent">Profile</span></h1>
-                <a href="/patient/dashboard" class="btn btn-outline-dark fw-bold" style="border-radius: 0; border: 2px solid #121212;">Back to Dashboard</a>
+                <a href="/patient/dashboard" class="btn-brutal text-decoration-none">Back to Dashboard</a>
             </div>
 
             <?php if (isset($_SESSION['success_message'])): ?>
@@ -32,12 +32,12 @@ require_once __DIR__ . '/../includes/header.php';
                     <form action="/patient/profile/update" method="POST">
                         <div class="mb-3">
                             <label for="full_name" class="form-label fw-bold">Full Name</label>
-                            <input type="text" class="form-control" id="full_name" name="full_name" value="<?= htmlspecialchars($user['full_name'] ?? '') ?>" required style="border: 2px solid #121212; border-radius: 0;">
+                            <input type="text" class="form-control" id="full_name" name="full_name" autocomplete="name" value="<?= htmlspecialchars($user['full_name'] ?? '') ?>" required style="border: 2px solid #121212; border-radius: 0;">
                         </div>
                         
                         <div class="mb-3">
                             <label for="email" class="form-label fw-bold">Email Address</label>
-                            <input type="email" class="form-control" id="email" name="email" value="<?= htmlspecialchars($user['email'] ?? '') ?>" required style="border: 2px solid #121212; border-radius: 0;">
+                            <input type="email" class="form-control" id="email" name="email" autocomplete="email" value="<?= htmlspecialchars($user['email'] ?? '') ?>" required style="border: 2px solid #121212; border-radius: 0;">
                         </div>
 
                         <hr class="my-4" style="border-top: 2px solid #121212;">
@@ -73,10 +73,10 @@ require_once __DIR__ . '/../includes/header.php';
 
                         <div class="mb-4">
                             <label for="new_password" class="form-label fw-bold">New Password</label>
-                            <input type="password" class="form-control" id="new_password" name="new_password" style="border: 2px solid #121212; border-radius: 0;">
+                            <input type="password" class="form-control" id="new_password" name="new_password" autocomplete="new-password" style="border: 2px solid #121212; border-radius: 0;">
                         </div>
 
-                        <button type="submit" class="btn btn-dark w-100 fw-bold py-2" style="border-radius: 0;">Save Changes</button>
+                        <button type="submit" class="btn-brutal btn-brutal-primary w-100">Save Changes</button>
                     </form>
                 </div>
             </div>
@@ -94,7 +94,7 @@ require_once __DIR__ . '/../includes/header.php';
                                 I confirm that I want to delete my account.
                             </label>
                         </div>
-                        <button type="submit" class="btn btn-danger fw-bold" style="border-radius: 0; border: 2px solid #E63946;">Delete Account</button>
+                        <button type="submit" class="btn-brutal btn-brutal-danger">Delete Account</button>
                     </form>
                 </div>
             </div>
