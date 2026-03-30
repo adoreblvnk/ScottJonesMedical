@@ -32,7 +32,7 @@
                                     <td class="align-middle"><?= htmlspecialchars(date('M j, Y', strtotime($blog['created_at']))) ?></td>
                                     <td class="text-end align-middle">
                                         <a href="/doctor/blogs/edit/<?= $blog['id'] ?>" class="btn-brutal me-2 text-decoration-none p-1 border-0 shadow-none d-inline-block" style="border: 2px solid #121212 !important; font-size: 0.8rem;">Edit</a>
-                                        <form action="/api/doctor/blogs/delete" method="POST" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this post?');">
+                                        <form action="/api/doctor/blogs/delete" method="POST" class="d-inline js-delete-blog-form">
                                             <input type="hidden" name="id" value="<?= $blog['id'] ?>">
                                             <button type="submit" class="btn-brutal btn-brutal-primary p-1 border-0 shadow-none d-inline-block" style="border: 2px solid #121212 !important; font-size: 0.8rem;">Delete</button>
                                         </form>
@@ -46,5 +46,19 @@
         </div>
     </div>
 </div>
+
+<script type="module">
+    import { modals } from '@components/Modals.js';
+
+    const deleteForms = document.querySelectorAll('.js-delete-blog-form');
+    deleteForms.forEach((form) => {
+        form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            modals.confirm('Are you sure you want to delete this post?', () => {
+                form.submit();
+            });
+        });
+    });
+</script>
 
 <?php require_once __DIR__ . '/../includes/footer.php'; ?>

@@ -8,8 +8,8 @@ require_once __DIR__ . '/../includes/header.php';
 <div class="container py-5">
     <div class="row mb-5">
         <div class="col-lg-12">
-            <h1 class="font-display">Book <span class="text-accent">Appointment</span></h1>
-            <p class="font-body fs-4">Consultation with <strong><?= htmlspecialchars($doctor['full_name']) ?></strong> at <strong><?= htmlspecialchars($doctor['clinic_name']) ?></strong></p>
+            <h1 class="font-display page-title-responsive">Book <span class="text-accent">Appointment</span></h1>
+            <p class="font-body fs-4 page-subtitle-responsive">Consultation with <strong><?= htmlspecialchars($doctor['full_name']) ?></strong> at <strong><?= htmlspecialchars($doctor['clinic_name']) ?></strong></p>
         </div>
     </div>
 

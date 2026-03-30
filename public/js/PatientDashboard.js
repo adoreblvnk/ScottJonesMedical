@@ -56,7 +56,24 @@ export default class PatientDashboard extends Component {
         }
 
         return html`
-            <div class="table-responsive">
+            <div class="d-lg-none">
+                <div class="d-grid gap-3">
+                    ${upcoming.map((app) => html`
+                        <article key=${app.id} class="border-brutal p-3 bg-light">
+                            <p class="font-display small text-uppercase mb-2">${this.formatDate(app.start_time)}</p>
+                            <p class="font-body mb-1"><strong>Doctor:</strong> Dr. ${app.doctor_name}</p>
+                            <p class="font-body mb-1"><strong>Clinic:</strong> ${app.clinic_name}</p>
+                            <p class="font-body mb-3"><strong>Reason:</strong> ${app.reason}</p>
+                            <div class="d-grid gap-2">
+                                <a href=${`/index.php?route=patient/reschedule/${app.id}`} class="btn-brutal text-center text-decoration-none">Reschedule</a>
+                                <button type="button" class="btn-brutal btn-brutal-primary" onClick=${() => this.cancelAppointment(app.id)}>Cancel Appointment</button>
+                            </div>
+                        </article>
+                    `)}
+                </div>
+            </div>
+
+            <div class="table-responsive d-none d-lg-block">
                 <table class="table align-middle">
                     <thead class="font-display text-uppercase small">
                         <tr>
@@ -81,9 +98,7 @@ export default class PatientDashboard extends Component {
                                         </button>
                                         <ul class="dropdown-menu border-brutal shadow-brutal rounded-0">
                                             <li>
-                                                <a 
-                                                    class="dropdown-item font-display text-uppercase small py-2"
-                                                    href=${`/index.php?route=patient/reschedule/${app.id}`}> 
+                                                <a class="dropdown-item font-display text-uppercase small py-2" href=${`/index.php?route=patient/reschedule/${app.id}`}>
                                                     Reschedule Appointment
                                                 </a>
                                             </li>
@@ -106,7 +121,23 @@ export default class PatientDashboard extends Component {
         }
 
         return html`
-            <div class="table-responsive">
+            <div class="d-lg-none">
+                <div class="d-grid gap-3">
+                    ${past.map((app) => html`
+                        <article key=${app.id} class="border-brutal p-3 bg-light">
+                            <p class="font-display small text-uppercase mb-2">${this.formatDate(app.start_time)}</p>
+                            <p class="font-body mb-1"><strong>Doctor:</strong> Dr. ${app.doctor_name}</p>
+                            <p class="font-body mb-1"><strong>Reason:</strong> ${app.reason}</p>
+                            <p class="font-body mb-0">
+                                <strong>Status:</strong>
+                                <span class="text-uppercase small fw-bold ms-1 ${app.status === 'cancelled' ? 'text-danger' : ''}">${app.status}</span>
+                            </p>
+                        </article>
+                    `)}
+                </div>
+            </div>
+
+            <div class="table-responsive d-none d-lg-block">
                 <table class="table align-middle">
                     <thead class="font-display text-uppercase small text-muted">
                         <tr>

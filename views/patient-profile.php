@@ -6,9 +6,9 @@ require_once __DIR__ . '/../includes/header.php';
 <div class="container py-5">
     <div class="row justify-content-center">
         <div class="col-lg-8">
-            <div class="d-flex justify-content-between align-items-center mb-4">
-                <h1 class="font-display">My <span class="text-accent">Profile</span></h1>
-                <a href="/patient/dashboard" class="btn-brutal text-decoration-none">Back to Dashboard</a>
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-3 mb-4">
+                <h1 class="font-display page-title-responsive mb-0">My <span class="text-accent">Profile</span></h1>
+                <a href="/patient/dashboard" class="btn-brutal text-decoration-none w-100 w-sm-auto text-center">Back to Dashboard</a>
             </div>
 
             <?php if (isset($_SESSION['success_message'])): ?>

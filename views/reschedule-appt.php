@@ -8,7 +8,7 @@ require_once __DIR__ . '/../includes/header.php';
 <div class="container py-5">
     <div class="row mb-5">
         <div class="col-lg-12">
-            <h1 class="font-display">Reschedule <span class="text-accent">Appointment</span></h1>
+            <h1 class="font-display page-title-responsive">Reschedule <span class="text-accent">Appointment</span></h1>
         </div>
     </div>
 
