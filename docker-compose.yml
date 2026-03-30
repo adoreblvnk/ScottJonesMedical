@@ -13,6 +13,7 @@ services:
       - DB_NAME=${DB_NAME:-scott_jones_medical}
       - DB_USER=${DB_USER:-root}
       - DB_PASS=${DB_PASS}
+      - APP_TIMEZONE=${APP_TIMEZONE:-Asia/Singapore}
       - GEMINI_API_KEY=${GEMINI_API_KEY}
       - GOOGLE_MAPS_API_KEY=${GOOGLE_MAPS_API_KEY}
       - SMTP_HOST=${SMTP_HOST:-mailpit}
