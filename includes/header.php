@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Scott Jones Medical</title>
+    <meta property="og:title" content="Scott Jones Medical">
+    <meta property="og:description" content="The Future of Clinical Precision">
+    <meta property="og:image" content="http://35.212.195.195/images/large_clinic.jpg">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <!-- Bootstrap 5 for Grid only -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
