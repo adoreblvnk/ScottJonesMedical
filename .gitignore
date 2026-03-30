@@ -26,5 +26,6 @@
 /vendors/*
 
 # ScottJonesMedical
+vendor/
 .env
 .playwright-mcp/

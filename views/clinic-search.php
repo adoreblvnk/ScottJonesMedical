@@ -24,7 +24,9 @@ require_once __DIR__ . '/../includes/header.php';
         </div>
         
         <div class="col-lg-8">
-            <div id="map" class="border w-100" style="height: 600px; border: 2px solid #121212 !important; box-shadow: 4px 4px 0 #121212;" aria-label="Map of Clinics" role="region"></div>
+            <div class="clinic-map-sticky">
+                <div id="map" class="border w-100" style="height: 600px; border: 2px solid #121212 !important; box-shadow: 4px 4px 0 #121212;" aria-label="Map of Clinics" role="region"></div>
+            </div>
         </div>
     </div>
 </div>
@@ -94,6 +96,19 @@ $mapsApiKey = getenv('GOOGLE_MAPS_API_KEY') ?: 'YOUR_API_KEY_HERE';
 <script async defer src="https://maps.googleapis.com/maps/api/js?key=<?= htmlspecialchars($mapsApiKey) ?>&callback=initMap&libraries=places,geometry"></script>
 
 <style>
+    @media (min-width: 992px) {
+        .clinic-map-sticky {
+            position: sticky;
+            top: 2rem;
+        }
+
+        #map {
+            height: calc(100vh - 4rem) !important;
+            min-height: 520px;
+            max-height: 780px;
+        }
+    }
+
     @media (prefers-reduced-motion: reduce) {
         * {
             animation-duration: 0.01ms !important;
