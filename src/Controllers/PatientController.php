@@ -4,6 +4,8 @@ declare(strict_types=1);
 namespace Sjm\Controllers;
 
 use PDO;
+use Dompdf\Dompdf;
+use Dompdf\Options;
 
 class PatientController {
     public function __construct(private readonly PDO $db) {}
@@ -249,5 +251,56 @@ class PatientController {
             header('Location: /patient/profile');
             exit;
         }
+    }
+
+    public function exportPdf(): void {
+        if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'patient') {
+            header('Location: /login');
+            exit;
+        }
+
+        $userId = $_SESSION['user_id'];
+        
+        // Fetch user data
+        $stmt = $this->db->prepare("SELECT full_name, email FROM users WHERE id = ?");
+        $stmt->execute([$userId]);
+        $user = $stmt->fetch();
+
+        // Fetch medical records
+        $stmt = $this->db->prepare("SELECT blood_type, allergies, past_medical_history FROM medical_records WHERE patient_id = ?");
+        $stmt->execute([$userId]);
+        $medicalRecord = $stmt->fetch() ?: ['blood_type' => 'Unknown', 'allergies' => 'None recorded', 'past_medical_history' => 'None recorded'];
+
+        // Fetch all appointments (past and upcoming)
+        $stmt = $this->db->prepare("
+            SELECT a.start_time, a.end_time, a.reason, a.status, a.notes, u.full_name as doctor_name, c.name as clinic_name, d.specialty
+            FROM appointments a 
+            JOIN doctors d ON a.doctor_id = d.id 
+            JOIN users u ON d.user_id = u.id 
+            JOIN clinics c ON d.clinic_id = c.id 
+            WHERE a.patient_id = ?
+            ORDER BY a.start_time DESC
+        ");
+        $stmt->execute([$userId]);
+        $appointments = $stmt->fetchAll();
+
+        // Prepare the PDF view
+        ob_start();
+        require __DIR__ . '/../../views/pdf/medical-report.php';
+        $html = ob_get_clean();
+
+        // Configure and instantiate Dompdf
+        $options = new Options();
+        $options->set('defaultFont', 'Helvetica');
+        $options->set('isHtml5ParserEnabled', true);
+        
+        $dompdf = new Dompdf($options);
+        $dompdf->loadHtml($html);
+        $dompdf->setPaper('A4', 'portrait');
+        $dompdf->render();
+
+        // Stream output to browser in a new tab
+        $filename = "medical_record_" . date('Ymd_His') . ".pdf";
+        $dompdf->stream($filename, ["Attachment" => false]);
     }
 }

@@ -127,6 +127,10 @@ switch ($route) {
         $controller = new PatientController($db);
         $controller->deleteAccount();
         break;
+    case 'patient/profile/export-pdf':
+        $controller = new PatientController($db);
+        $controller->exportPdf();
+        break;
     case 'doctor/dashboard':
         $controller = new DoctorDashboardController($db);
         $controller->dashboard();

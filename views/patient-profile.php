@@ -66,6 +66,12 @@ require_once __DIR__ . '/../includes/header.php';
                             <label for="past_medical_history" class="form-label fw-bold">Past Medical History</label>
                             <textarea class="form-control" id="past_medical_history" name="past_medical_history" rows="3" style="border: 2px solid #121212; border-radius: 0;"><?= htmlspecialchars($medicalRecord['past_medical_history'] ?? '') ?></textarea>
                         </div>
+                        
+                        <div class="mb-4">
+                            <a href="/patient/profile/export-pdf" target="_blank" class="btn-brutal text-decoration-none d-inline-block text-center w-100" style="background-color: var(--color-alabaster); color: var(--color-obsidian); border-color: var(--color-obsidian);">
+                                <i class="bi bi-file-earmark-pdf me-2"></i> Export Medical Dossier (PDF)
+                            </a>
+                        </div>
 
                         <hr class="my-4" style="border-top: 2px solid #121212;">
                         <h3 class="h5 mb-3 font-body fw-bold">Change Password</h3>
