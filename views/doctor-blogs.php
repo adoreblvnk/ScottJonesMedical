@@ -49,6 +49,13 @@
 
 <script type="module">
     import { modals } from '@components/Modals.js';
+    import { notifications } from '@components/Notifications.js';
+
+    // Show success toast if redirecting from a deletion
+    <?php if (isset($_SESSION['success_message'])): ?>
+        notifications.success("<?= addslashes($_SESSION['success_message']) ?>");
+        <?php unset($_SESSION['success_message']); ?>
+    <?php endif; ?>
 
     const deleteForms = document.querySelectorAll('.js-delete-blog-form');
     deleteForms.forEach((form) => {

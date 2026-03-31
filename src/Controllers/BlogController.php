@@ -71,18 +71,27 @@ class BlogController extends BaseController {
     }
     
     public function delete(): void {
-        $this->requirePost(true);
-        $this->requireRole('doctor', true);
-        $input = $this->getJsonInput();
-        $id = $input['id'] ?? null;
+        $this->requirePost();
+        $this->requireRole('doctor');
+        
+        $id = $_POST['id'] ?? null;
         if ($id) {
             $doctorId = $this->getDoctorId();
             if ($doctorId) {
-                $stmt = $this->db->prepare("DELETE FROM blogs WHERE id = ? AND doctor_id = ?");
+                // Fetch title for notification
+                $stmt = $this->db->prepare("SELECT title FROM blogs WHERE id = ? AND doctor_id = ?");
                 $stmt->execute([$id, $doctorId]);
-                $this->json(['success' => true]);
+                $blog = $stmt->fetch();
+
+                if ($blog) {
+                    $stmt = $this->db->prepare("DELETE FROM blogs WHERE id = ? AND doctor_id = ?");
+                    $stmt->execute([$id, $doctorId]);
+                    $_SESSION['success_message'] = "Blog post \"{$blog['title']}\" has been deleted.";
+                }
             }
         }
-        $this->json(['success' => false], 400);
+        
+        header('Location: /doctor/blogs');
+        exit;
     }
 }
