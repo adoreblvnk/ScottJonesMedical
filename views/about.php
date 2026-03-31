@@ -43,7 +43,7 @@
                     </div>
                     <div class="col-sm-4">
                         <div class="border-brutal p-3 text-center shadow-brutal">
-                            <div class="font-display fw-bold" style="font-size: 2.5rem; color: var(--color-safety-vermilion);">50+</div>
+                            <div class="font-display fw-bold" style="font-size: 2.5rem; color: var(--color-safety-vermilion);">6</div>
                             <div class="font-display text-uppercase" style="font-size: 0.75rem;">Specialists</div>
                         </div>
                     </div>
