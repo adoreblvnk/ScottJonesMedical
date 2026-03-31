@@ -160,6 +160,12 @@ export default class DoctorDashboard extends Component {
     }
 
     handleMarkLeave = (info) => {
+        const todayStr = new Date().toISOString().split('T')[0];
+        if (info.startStr < todayStr) {
+            notifications.error("Cannot mark leave for past dates.");
+            return;
+        }
+
         const endDate = new Date(info.endStr + 'T00:00:00');
         endDate.setDate(endDate.getDate() - 1);
         const endDisplay = `${endDate.getFullYear()}-${String(endDate.getMonth() + 1).padStart(2, '0')}-${String(endDate.getDate()).padStart(2, '0')}`;
@@ -222,6 +228,12 @@ export default class DoctorDashboard extends Component {
     }
 
     cancelLeave = async (id) => {
+        const { selectedEvent } = this.state;
+        if (selectedEvent && selectedEvent.end < new Date()) {
+            notifications.error("Cannot cancel past leave periods.");
+            return;
+        }
+
         modals.confirm("Do you want to cancel this leave period?", async () => {
             this.setState({ loading: true });
             try {

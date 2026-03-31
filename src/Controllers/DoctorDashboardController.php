@@ -98,6 +98,11 @@ class DoctorDashboardController extends BaseController {
 
         if (!$start || !$end) $this->json(['success' => false, 'message' => 'Missing dates']);
 
+        // Check if start date is in the past
+        if (strtotime($start) < strtotime(date('Y-m-d'))) {
+            $this->json(['success' => false, 'message' => 'Cannot mark leave for past dates.']);
+        }
+
         try {
             $doctorId = $this->getDoctorId();
 
@@ -144,6 +149,18 @@ class DoctorDashboardController extends BaseController {
 
         try {
             $doctorId = $this->getDoctorId();
+
+            $stmt = $this->db->prepare("SELECT leave_end_date FROM doctor_leaves WHERE id = ? AND doctor_id = ?");
+            $stmt->execute([$id, $doctorId]);
+            $leaveEnd = $stmt->fetchColumn();
+
+            if (!$leaveEnd) {
+                $this->json(['success' => false, 'message' => 'Leave record not found.']);
+            }
+
+            if (strtotime($leaveEnd) < strtotime(date('Y-m-d'))) {
+                $this->json(['success' => false, 'message' => 'Cannot cancel past leave periods.']);
+            }
 
             $stmt = $this->db->prepare("DELETE FROM doctor_leaves WHERE id = ? AND doctor_id = ?");
             $stmt->execute([$id, $doctorId]);
