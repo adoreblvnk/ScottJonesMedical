@@ -28,7 +28,7 @@ jobs:
           username: ${{ secrets.GCP_VM_USER }}
           key: ${{ secrets.GCP_SSH_PRIVATE_KEY }}
           port: ${{ secrets.GCP_VM_PORT != '' && secrets.GCP_VM_PORT || '22' }}
-          source: Dockerfile,docker-compose.yml,composer.json,composer.lock,public,src,views,includes,config,.env.example
+          source: Dockerfile,compose.yaml,composer.json,composer.lock,public,src,views,includes,config,.env.example
           target: ${{ secrets.GCP_DEPLOY_PATH }}
           overwrite: true
 
