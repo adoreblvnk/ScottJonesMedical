@@ -18,7 +18,7 @@ class EmailService {
             $mail->Username   = getenv('SMTP_USER') ?: '';
             $mail->Password   = getenv('SMTP_PASS') ?: '';
             $mail->Port       = (int)(getenv('SMTP_PORT') ?: 1025);
-            $mail->SMTPSecure = getenv('SMTP_SECURE') ?: ''; // Default to no encryption for Mailpit compatibility
+            $mail->SMTPSecure = getenv('SMTP_SECURE') ?: PHPMailer::ENCRYPTION_STARTTLS; // Enforce STARTTLS locally and production
 
             // SMTP Options to bypass potential certificate issues in local development
             $mail->SMTPOptions = [

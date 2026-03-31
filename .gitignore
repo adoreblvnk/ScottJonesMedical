@@ -29,3 +29,6 @@
 vendor/
 .env
 .playwright-mcp/
+
+# Local SSL Certs
+.certs/
