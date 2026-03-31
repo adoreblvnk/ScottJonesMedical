@@ -14,11 +14,20 @@ class EmailService {
             // SMTP settings from environment
             $mail->isSMTP();
             $mail->Host       = getenv('SMTP_HOST') ?: 'mailpit';
-            $mail->SMTPAuth   = (bool)(getenv('SMTP_AUTH') ?: false);
+            $mail->SMTPAuth   = filter_var(getenv('SMTP_AUTH'), FILTER_VALIDATE_BOOLEAN);
             $mail->Username   = getenv('SMTP_USER') ?: '';
             $mail->Password   = getenv('SMTP_PASS') ?: '';
             $mail->Port       = (int)(getenv('SMTP_PORT') ?: 1025);
-            $mail->SMTPSecure = getenv('SMTP_SECURE') ?: PHPMailer::ENCRYPTION_STARTTLS;
+            $mail->SMTPSecure = getenv('SMTP_SECURE') ?: ''; // Default to no encryption for Mailpit compatibility
+
+            // SMTP Options to bypass potential certificate issues in local development
+            $mail->SMTPOptions = [
+                'ssl' => [
+                    'verify_peer' => false,
+                    'verify_peer_name' => false,
+                    'allow_self_signed' => true
+                ]
+            ];
 
             // Recipients
             $mail->setFrom(getenv('SMTP_FROM_EMAIL') ?: 'no-reply@scottjonesmedical.com', getenv('SMTP_FROM_NAME') ?: 'Scott Jones Medical');
