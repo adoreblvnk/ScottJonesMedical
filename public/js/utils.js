@@ -37,15 +37,21 @@ export function formatDate(dateString) {
     return new Date(dateString).toLocaleDateString('en-GB', options);
 }
 
-function togglePassword(id) {
+export function togglePassword(id) {
     const input = document.getElementById(id);
+    if (!input) {
+        return;
+    }
     const btn = input.nextElementSibling;
     if (input.type === 'password') {
         input.type = 'text';
-        btn.textContent = 'Hide';
+        if (btn) {
+            btn.textContent = 'Hide';
+        }
     } else {
         input.type = 'password';
-        btn.textContent = 'Show';
+        if (btn) {
+            btn.textContent = 'Show';
+        }
     }
 }
-
