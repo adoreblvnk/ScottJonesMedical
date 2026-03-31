@@ -26,22 +26,26 @@ export const DoctorCard = ({ doctor, isPatient }) => html`
     </div>
 `;
 
-export const DoctorDirectory = ({ doctors, isPatient }) => {
+export const DoctorDirectory = ({ doctors, isPatient, selectedSpecialty: initialSpecialty, allSpecialties }) => {
     const [searchQuery, setSearchQuery] = useState('');
-    const [selectedSpecialty, setSelectedSpecialty] = useState('');
 
-    const specialties = useMemo(() => {
-        const specs = new Set(doctors.map(d => d.specialty));
-        return Array.from(specs).sort();
-    }, [doctors]);
+    const handleSpecialtyChange = (e) => {
+        const newSpecialty = e.target.value;
+        if (newSpecialty) {
+            window.location.href = `/directory?specialty=${encodeURIComponent(newSpecialty)}`;
+        } else {
+            window.location.href = '/directory';
+        }
+    };
 
     const filteredDoctors = useMemo(() => {
+        // The `doctors` prop is now pre-filtered by specialty on the server.
+        // We only need to apply the client-side name search on the result.
         return doctors.filter(doc => {
             const matchesName = doc.full_name.toLowerCase().includes(searchQuery.toLowerCase());
-            const matchesSpecialty = selectedSpecialty ? doc.specialty === selectedSpecialty : true;
-            return matchesName && matchesSpecialty;
+            return matchesName;
         });
-    }, [doctors, searchQuery, selectedSpecialty]);
+    }, [doctors, searchQuery]);
 
     return html`
         <div>
@@ -49,34 +53,34 @@ export const DoctorDirectory = ({ doctors, isPatient }) => {
                 <div class="row g-3">
                     <div class="col-md-6">
                         <label for="doctorSearch" class="form-label fw-bold">Search (Name)</label>
-                        <input 
-                            type="text" 
-                            class="form-control" 
-                            id="doctorSearch" 
-                            placeholder="e.g., Dr. Smith" 
-                            value=${searchQuery} 
-                            onInput=${e => setSearchQuery(e.target.value)} 
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="doctorSearch"
+                            placeholder="e.g., Dr. Smith"
+                            value=${searchQuery}
+                            onInput=${e => setSearchQuery(e.target.value)}
                             style="border: 2px solid #121212; border-radius: 0;"
                         />
                     </div>
                     <div class="col-md-6">
                         <label for="doctorSpecialty" class="form-label fw-bold">Specialty</label>
-                        <select 
-                            class="form-select" 
-                            id="doctorSpecialty" 
-                            value=${selectedSpecialty} 
-                            onChange=${e => setSelectedSpecialty(e.target.value)} 
+                        <select
+                            class="form-select"
+                            id="doctorSpecialty"
+                            value=${initialSpecialty}
+                            onChange=${handleSpecialtyChange}
                             style="border: 2px solid #121212; border-radius: 0;"
                         >
                             <option value="">Any Specialty</option>
-                            ${specialties.map(spec => html`<option value="${spec}">${spec}</option>`)}
+                            ${allSpecialties.map(spec => html`<option value="${spec}">${spec}</option>`)}
                         </select>
                     </div>
                 </div>
             </div>
 
             <div class="row g-4" aria-live="polite">
-                ${filteredDoctors.length > 0 
+                ${filteredDoctors.length > 0
                     ? filteredDoctors.map(doc => html`<${DoctorCard} doctor=${doc} isPatient=${isPatient} />`)
                     : html`<div class="col-12"><p class="text-center fw-bold mt-4" style="font-family: 'Instrument Serif', serif; font-size: 1.5rem;">No specialists found matching your criteria.</p></div>`
                 }

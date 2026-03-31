@@ -2,6 +2,8 @@
 // /views/doctor-directory.php
 require_once __DIR__ . '/../includes/header.php';
 $isPatient = (isset($_SESSION['user_id']) && $_SESSION['role'] === 'patient') ? 'true' : 'false';
+// Get the current specialty from the URL, if it exists.
+$selectedSpecialty = isset($_GET['specialty']) ? htmlspecialchars($_GET['specialty']) : '';
 ?>
 
 <div class="container py-5">
@@ -22,9 +24,11 @@ $isPatient = (isset($_SESSION['user_id']) && $_SESSION['role'] === 'patient') ? 
     const html = htm.bind(h);
     const doctors = <?= json_encode($doctors) ?>;
     const isPatient = <?= $isPatient ?>;
+    const selectedSpecialty = '<?= $selectedSpecialty ?>';
+    const allSpecialties = <?= json_encode($all_specialties) ?>;
 
     render(
-        html`<${DoctorDirectory} doctors=${doctors} isPatient=${isPatient} />`, 
+        html`<${DoctorDirectory} doctors=${doctors} isPatient=${isPatient} selectedSpecialty=${selectedSpecialty} allSpecialties=${allSpecialties} />`,
         document.getElementById('doctor-directory-app')
     );
 </script>

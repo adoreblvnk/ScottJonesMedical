@@ -75,7 +75,7 @@ export default class SymptomMatcher extends Component {
                     <div class="mt-5 border-top-brutal pt-4">
                         <h3 class="font-display text-accent mb-2">Recommended Specialty: ${result.specialty}</h3>
                         <p class="font-body fs-4 mb-4">${result.explanation}</p>
-                        <a href="/directory" class="btn-brutal">Browse ${result.specialty} Specialists</a>
+                        <a href="/directory?specialty=${encodeURIComponent(result.specialty)}" class="btn-brutal">Browse ${result.specialty} Specialists</a>
                     </div>
                 `}
             </div>
