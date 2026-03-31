@@ -3,6 +3,8 @@ namespace Sjm\Controllers;
 
 use PDO;
 
+use Sjm\Services\SanitizerService;
+
 class BlogController extends BaseController {
 
     private function getDoctorId(): ?int {
@@ -38,9 +40,13 @@ class BlogController extends BaseController {
             $title = trim($_POST['title'] ?? '');
             $content = trim($_POST['content'] ?? '');
             $doctorId = $this->getDoctorId();
+            
             if ($doctorId && $title && $content) {
+                // Sanitize content (allow some HTML)
+                $sanitizedContent = SanitizerService::sanitizeHtml($content);
+                
                 $stmt = $this->db->prepare("INSERT INTO blogs (doctor_id, title, content) VALUES (?, ?, ?)");
-                $stmt->execute([$doctorId, $title, $content]);
+                $stmt->execute([$doctorId, $title, $sanitizedContent]);
                 header('Location: /doctor/blogs');
                 exit;
             }
@@ -61,8 +67,11 @@ class BlogController extends BaseController {
             $title = trim($_POST['title'] ?? '');
             $content = trim($_POST['content'] ?? '');
             if ($title && $content) {
+                // Sanitize content (allow some HTML)
+                $sanitizedContent = SanitizerService::sanitizeHtml($content);
+
                 $stmt = $this->db->prepare("UPDATE blogs SET title = ?, content = ? WHERE id = ?");
-                $stmt->execute([$title, $content, $blog_id]);
+                $stmt->execute([$title, $sanitizedContent, $blog_id]);
                 header('Location: /doctor/blogs');
                 exit;
             }
