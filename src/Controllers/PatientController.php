@@ -23,7 +23,7 @@ class PatientController {
             JOIN doctors d ON a.doctor_id = d.id 
             JOIN users u ON d.user_id = u.id 
             JOIN clinics c ON d.clinic_id = c.id 
-            WHERE a.patient_id = ? AND a.start_time >= NOW() AND a.status IN ('booked','rescheduled')
+            WHERE a.patient_id = ? AND a.end_time >= NOW() AND a.status IN ('booked','rescheduled')
             ORDER BY a.start_time ASC
         ");
         $stmt->execute([$patientId]);
@@ -36,7 +36,7 @@ class PatientController {
             JOIN doctors d ON a.doctor_id = d.id 
             JOIN users u ON d.user_id = u.id 
             JOIN clinics c ON d.clinic_id = c.id 
-            WHERE a.patient_id = ? AND (a.start_time < NOW() OR a.status IN ('cancelled','completed'))
+            WHERE a.patient_id = ? AND (a.end_time < NOW() OR a.status IN ('cancelled','completed'))
             ORDER BY a.start_time DESC
         ");
         $stmt->execute([$patientId]);
@@ -219,7 +219,7 @@ class PatientController {
             $this->db->beginTransaction();
 
             // Handle future appointments safely (Cancel them so doctors know)
-            $stmt = $this->db->prepare("UPDATE appointments SET status = 'cancelled', reason = 'Patient deleted account' WHERE patient_id = ? AND start_time > NOW()");
+            $stmt = $this->db->prepare("UPDATE appointments SET status = 'cancelled', reason = 'Patient deleted account' WHERE patient_id = ? AND end_time > NOW()");
             $stmt->execute([$userId]);
 
             // Anonymize user to maintain historical data integrity

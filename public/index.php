@@ -27,6 +27,14 @@ try {
 
 // Simple Router
 $route = isset($_GET['route']) ? rtrim($_GET['route'], '/') : 'home';
+
+// Lazy-update past appointments to 'completed'
+try {
+    $db->exec("UPDATE appointments SET status = 'completed' WHERE end_time <= NOW() AND status IN ('booked', 'rescheduled')");
+} catch (Exception $e) {
+    // Silently ignore DB errors here to not break the page load
+}
+
 // Extract dynamic segment for routes like patient/reschedule/{id}
 // e.g. route = "patient/reschedule/42" → base = "patient/reschedule", param = "42"
 $routeParts = explode('/', $route);

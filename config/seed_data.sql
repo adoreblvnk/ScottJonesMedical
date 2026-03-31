@@ -11,20 +11,20 @@ LEFT JOIN clinics c ON c.name = s.name
 WHERE c.id IS NULL;
 
 
--- doctor password: doctor123
--- patient password: patient123
+-- doctor password: Doc@Secure2026!
+-- patient password: Pat@Secure2026!
 INSERT INTO users (role, full_name, email, password_hash)
 SELECT s.role, s.full_name, s.email, s.password_hash
 FROM (
-    SELECT 'doctor' AS role, 'Zhengchen Zhang' AS full_name, 'zhang@scottjones.med' AS email, '$2y$10$keAtJ1s1Z4qHpZcM8duYDuHRLQ/5rN5zOQ/90gFuHhD7J7KiC7ed.' AS password_hash
-    UNION ALL SELECT 'doctor', 'Abhishek Nalam', 'nalam@scottjones.med', '$2y$10$keAtJ1s1Z4qHpZcM8duYDuHRLQ/5rN5zOQ/90gFuHhD7J7KiC7ed.'
-    UNION ALL SELECT 'doctor', 'Shang-Wei Lin', 'lin@scottjones.med', '$2y$10$keAtJ1s1Z4qHpZcM8duYDuHRLQ/5rN5zOQ/90gFuHhD7J7KiC7ed.'
-    UNION ALL SELECT 'doctor', 'Yuan Li', 'li@scottjones.med', '$2y$10$keAtJ1s1Z4qHpZcM8duYDuHRLQ/5rN5zOQ/90gFuHhD7J7KiC7ed.'
-    UNION ALL SELECT 'doctor', 'Kent Lam', 'lam@scottjones.med', '$2y$10$keAtJ1s1Z4qHpZcM8duYDuHRLQ/5rN5zOQ/90gFuHhD7J7KiC7ed.'
-    UNION ALL SELECT 'doctor', 'Ryan Kirwan', 'kirwan@scottjones.med', '$2y$10$keAtJ1s1Z4qHpZcM8duYDuHRLQ/5rN5zOQ/90gFuHhD7J7KiC7ed.'
-    UNION ALL SELECT 'doctor', 'Michael Thorsten Gastner', 'gastner@scottjones.med', '$2y$10$keAtJ1s1Z4qHpZcM8duYDuHRLQ/5rN5zOQ/90gFuHhD7J7KiC7ed.'
-    UNION ALL SELECT 'patient', 'John Doe', 'john@example.com', '$2y$10$fX87Lz/uw9eXprC2tHT9pe895ClbbDZRyU.hDtk8iijG.05FqG8aG'
-    UNION ALL SELECT 'patient', 'Jane Edge', 'jane.edge@example.com', '$2y$10$fX87Lz/uw9eXprC2tHT9pe895ClbbDZRyU.hDtk8iijG.05FqG8aG'
+    SELECT 'doctor' AS role, 'Zhengchen Zhang' AS full_name, 'zhang@scottjones.med' AS email, '$2y$10$XY0zfZ3680n6JLaNnVz1H.rFC5.805XT.VP/Yy2R.VxT4/KqDUrQq' AS password_hash
+    UNION ALL SELECT 'doctor', 'Abhishek Nalam', 'nalam@scottjones.med', '$2y$10$XY0zfZ3680n6JLaNnVz1H.rFC5.805XT.VP/Yy2R.VxT4/KqDUrQq'
+    UNION ALL SELECT 'doctor', 'Shang-Wei Lin', 'lin@scottjones.med', '$2y$10$XY0zfZ3680n6JLaNnVz1H.rFC5.805XT.VP/Yy2R.VxT4/KqDUrQq'
+    UNION ALL SELECT 'doctor', 'Yuan Li', 'li@scottjones.med', '$2y$10$XY0zfZ3680n6JLaNnVz1H.rFC5.805XT.VP/Yy2R.VxT4/KqDUrQq'
+    UNION ALL SELECT 'doctor', 'Kent Lam', 'lam@scottjones.med', '$2y$10$XY0zfZ3680n6JLaNnVz1H.rFC5.805XT.VP/Yy2R.VxT4/KqDUrQq'
+    UNION ALL SELECT 'doctor', 'Ryan Kirwan', 'kirwan@scottjones.med', '$2y$10$XY0zfZ3680n6JLaNnVz1H.rFC5.805XT.VP/Yy2R.VxT4/KqDUrQq'
+    UNION ALL SELECT 'doctor', 'Michael Thorsten Gastner', 'gastner@scottjones.med', '$2y$10$XY0zfZ3680n6JLaNnVz1H.rFC5.805XT.VP/Yy2R.VxT4/KqDUrQq'
+    UNION ALL SELECT 'patient', 'John Doe', 'john@example.com', '$2y$10$dSens8dFl5BeB5pZbIWK8eksFXygLQeGmavtl4PyXdnu8i9JvEz46'
+    UNION ALL SELECT 'patient', 'Jane Edge', 'jane.edge@example.com', '$2y$10$dSens8dFl5BeB5pZbIWK8eksFXygLQeGmavtl4PyXdnu8i9JvEz46'
 ) s
 LEFT JOIN users u ON u.email = s.email
 WHERE u.id IS NULL;
@@ -45,109 +45,63 @@ LEFT JOIN doctors d ON d.user_id = u.id
 WHERE d.id IS NULL;
 
 INSERT INTO medical_records (patient_id, blood_type, allergies, past_medical_history)
-SELECT u.id,
-       'O+',
-       'Penicillin; Dust mite sensitivity',
-       'Childhood asthma (resolved), appendectomy in 2018, family history of hypertension'
-FROM users u
+SELECT u.id, s.blood_type, s.allergies, s.past_medical_history
+FROM (
+    SELECT 'john@example.com' AS email, 'O+' AS blood_type, 'Penicillin; Dust mite sensitivity' AS allergies, 'Childhood asthma (resolved), appendectomy in 2018, family history of hypertension' AS past_medical_history
+    UNION ALL SELECT 'jane.edge@example.com', 'AB-', 'No known drug allergies (NKDA)', 'Type 2 diabetes (controlled with metformin), mild hypertension'
+) s
+JOIN users u ON u.email = s.email
 LEFT JOIN medical_records mr ON mr.patient_id = u.id
-WHERE u.email = 'john@example.com' AND mr.id IS NULL;
+WHERE mr.id IS NULL;
 
--- Backfill richer demo profile details for existing John account records
-UPDATE medical_records mr
-JOIN users u ON u.id = mr.patient_id
-SET mr.blood_type = 'O+',
-    mr.allergies = 'Penicillin; Dust mite sensitivity',
-    mr.past_medical_history = 'Childhood asthma (resolved), appendectomy in 2018, family history of hypertension'
-WHERE u.email = 'john@example.com'
-  AND (mr.past_medical_history IS NULL OR mr.past_medical_history IN ('', 'None'));
-
--- Seed contrasting profile data for edge-case patient account
-INSERT INTO medical_records (patient_id, blood_type, allergies, past_medical_history)
-SELECT u.id,
-       'AB-',
-       'No known drug allergies (NKDA)',
-       'Type 2 diabetes (controlled with metformin), mild hypertension'
-FROM users u
-LEFT JOIN medical_records mr ON mr.patient_id = u.id
-WHERE u.email = 'jane.edge@example.com' AND mr.id IS NULL;
-
--- Backfill richer demo profile details for existing Jane account records
-UPDATE medical_records mr
-JOIN users u ON u.id = mr.patient_id
-SET mr.blood_type = 'AB-',
-    mr.allergies = 'No known drug allergies (NKDA)',
-    mr.past_medical_history = 'Type 2 diabetes (controlled with metformin), mild hypertension'
-WHERE u.email = 'jane.edge@example.com'
-  AND (mr.past_medical_history IS NULL OR mr.past_medical_history IN ('', 'None'));
-
--- Seed additional appointments between demo patient and doctor
+-- Seed appointments
 INSERT INTO appointments (patient_id, doctor_id, start_time, end_time, status, reason, notes)
 SELECT p.id, d.id, s.start_time, s.end_time, s.status, s.reason, s.notes
 FROM (
-    SELECT TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL 1 DAY), '10:00:00') AS start_time,
-           TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL 1 DAY), '10:30:00') AS end_time,
-           'booked' AS status,
-           'Follow-up Visit' AS reason,
-           'Review blood work and ongoing symptoms.' AS notes
-    UNION ALL
-    SELECT TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL 5 DAY), '14:00:00'),
-           TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL 5 DAY), '14:45:00'),
-           'rescheduled',
-           'Medical Report',
-           'Rescheduled by patient due to work commitments.'
-    UNION ALL
-    SELECT TIMESTAMP(DATE_SUB(CURDATE(), INTERVAL 8 DAY), '09:00:00'),
-           TIMESTAMP(DATE_SUB(CURDATE(), INTERVAL 8 DAY), '09:30:00'),
-           'completed',
-           'Specialist Referral',
-           'Routine progress review completed successfully.'
-    UNION ALL
-    SELECT TIMESTAMP(DATE_SUB(CURDATE(), INTERVAL 2 DAY), '16:00:00'),
-           TIMESTAMP(DATE_SUB(CURDATE(), INTERVAL 2 DAY), '16:30:00'),
-           'cancelled',
-           'Follow-up Visit',
-           'Cancelled due to patient travel.'
+    -- March 2026 (Will trigger lazy-update to 'completed' on March 31st)
+    SELECT 'john@example.com' AS patient_email, 'zhang@scottjones.med' AS doctor_email, '2026-03-15 09:30:00' AS start_time, '2026-03-15 10:00:00' AS end_time, 'booked' AS status, 'Specialist Referral' AS reason, 'Initial consultation before April visits.' AS notes
+    UNION ALL SELECT 'jane.edge@example.com', 'nalam@scottjones.med', '2026-03-20 14:00:00', '2026-03-20 14:30:00', 'booked', 'General Consultation', 'Blood pressure review.'
+
+    -- April 2026 John Doe
+    UNION ALL SELECT 'john@example.com', 'zhang@scottjones.med', '2026-04-02 09:30:00', '2026-04-02 10:00:00', 'booked', 'General Consultation', 'Routine checkup.'
+    UNION ALL SELECT 'john@example.com', 'zhang@scottjones.med', '2026-04-09 10:00:00', '2026-04-09 10:30:00', 'booked', 'Follow-up Visit', 'Checking ECG results.'
+    UNION ALL SELECT 'john@example.com', 'lin@scottjones.med', '2026-04-14 11:00:00', '2026-04-14 11:30:00', 'booked', 'Specialist Referral', 'Referred for minor issues.'
+    UNION ALL SELECT 'john@example.com', 'kirwan@scottjones.med', '2026-04-21 14:00:00', '2026-04-21 14:30:00', 'booked', 'Acute Illness', 'Patient reported fever and chills.'
+    UNION ALL SELECT 'john@example.com', 'gastner@scottjones.med', '2026-04-01 09:30:00', '2026-04-01 10:00:00', 'booked', 'General Consultation', 'Patient feels weak.'
+    UNION ALL SELECT 'john@example.com', 'gastner@scottjones.med', '2026-04-06 10:00:00', '2026-04-06 10:30:00', 'rescheduled', 'Medical Report', 'Rescheduled to next day.'
+    UNION ALL SELECT 'john@example.com', 'gastner@scottjones.med', '2026-04-07 10:00:00', '2026-04-07 10:30:00', 'booked', 'Medical Report', 'Completed report for insurance.'
+    UNION ALL SELECT 'john@example.com', 'gastner@scottjones.med', '2026-04-13 11:00:00', '2026-04-13 11:30:00', 'cancelled', 'Follow-up Visit', 'Patient did not show up.'
+    UNION ALL SELECT 'john@example.com', 'gastner@scottjones.med', '2026-04-16 09:30:00', '2026-04-16 10:00:00', 'booked', 'Follow-up Visit', 'Check progress on medication.'
+    UNION ALL SELECT 'john@example.com', 'gastner@scottjones.med', '2026-04-24 16:00:00', '2026-04-24 16:30:00', 'booked', 'Other', 'Wants to discuss diet plan.'
+
+    -- April 2026 Jane Edge
+    UNION ALL SELECT 'jane.edge@example.com', 'nalam@scottjones.med', '2026-04-03 13:00:00', '2026-04-03 13:30:00', 'booked', 'General Consultation', 'Initial consultation.'
+    UNION ALL SELECT 'jane.edge@example.com', 'nalam@scottjones.med', '2026-04-10 13:30:00', '2026-04-10 14:00:00', 'rescheduled', 'Medical Report', 'Needs documentation. Rescheduled by patient.'
+    UNION ALL SELECT 'jane.edge@example.com', 'nalam@scottjones.med', '2026-04-11 13:30:00', '2026-04-11 14:00:00', 'booked', 'Medical Report', 'Rescheduled from yesterday.'
+    UNION ALL SELECT 'jane.edge@example.com', 'lin@scottjones.med', '2026-04-17 09:00:00', '2026-04-17 09:30:00', 'cancelled', 'Follow-up Visit', 'Patient cancelled due to feeling better.'
+    UNION ALL SELECT 'jane.edge@example.com', 'gastner@scottjones.med', '2026-04-23 15:00:00', '2026-04-23 15:30:00', 'booked', 'Other', 'General discussion about risk factors.'
+    UNION ALL SELECT 'jane.edge@example.com', 'gastner@scottjones.med', '2026-04-01 14:00:00', '2026-04-01 14:30:00', 'booked', 'Follow-up Visit', 'Checked white blood cell count.'
+    UNION ALL SELECT 'jane.edge@example.com', 'gastner@scottjones.med', '2026-04-08 15:00:00', '2026-04-08 15:30:00', 'booked', 'Specialist Referral', 'Referred to general surgeon.'
+    UNION ALL SELECT 'jane.edge@example.com', 'gastner@scottjones.med', '2026-04-14 13:00:00', '2026-04-14 13:30:00', 'booked', 'General Consultation', 'Routine checkup.'
+    UNION ALL SELECT 'jane.edge@example.com', 'gastner@scottjones.med', '2026-04-17 14:30:00', '2026-04-17 15:00:00', 'booked', 'Acute Illness', 'Sudden pain in abdomen.'
 ) s
-JOIN users p ON p.email = 'john@example.com'
-JOIN users du ON du.email = 'gastner@scottjones.med'
+JOIN users p ON p.email = s.patient_email
+JOIN users du ON du.email = s.doctor_email
 JOIN doctors d ON d.user_id = du.id
 LEFT JOIN appointments a ON a.patient_id = p.id AND a.doctor_id = d.id AND a.start_time = s.start_time
 WHERE a.id IS NULL;
 
--- Seed appointments for contrasting edge-case patient account
-INSERT INTO appointments (patient_id, doctor_id, start_time, end_time, status, reason, notes)
-SELECT p.id, d.id, s.start_time, s.end_time, s.status, s.reason, s.notes
-FROM (
-    SELECT TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL 3 DAY), '11:00:00') AS start_time,
-           TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL 3 DAY), '11:30:00') AS end_time,
-           'booked' AS status,
-           'MEDICATION REVIEW' AS reason,
-           NULL AS notes
-    UNION ALL
-    SELECT TIMESTAMP(DATE_SUB(CURDATE(), INTERVAL 12 DAY), '13:30:00'),
-           TIMESTAMP(DATE_SUB(CURDATE(), INTERVAL 12 DAY), '14:00:00'),
-           'completed',
-           'GENERAL CONSULTATION',
-           'Discussed blood pressure trend and glucose monitoring plan.'
-) s
-JOIN users p ON p.email = 'jane.edge@example.com'
-JOIN users du ON du.email = 'gastner@scottjones.med'
-JOIN doctors d ON d.user_id = du.id
-LEFT JOIN appointments a ON a.patient_id = p.id AND a.doctor_id = d.id AND a.start_time = s.start_time
-WHERE a.id IS NULL;
-
--- Seed leave periods for demo doctor account
+-- Seed leave periods
 INSERT INTO doctor_leaves (doctor_id, leave_start_date, leave_end_date)
 SELECT d.id, s.leave_start_date, s.leave_end_date
 FROM (
-    SELECT DATE_ADD(CURDATE(), INTERVAL 14 DAY) AS leave_start_date,
-           DATE_ADD(CURDATE(), INTERVAL 15 DAY) AS leave_end_date
-    UNION ALL
-    SELECT DATE_ADD(CURDATE(), INTERVAL 28 DAY),
-           DATE_ADD(CURDATE(), INTERVAL 29 DAY)
+    -- April 2026 Mock Leaves
+    SELECT 'zhang@scottjones.med' AS email, '2026-04-06' AS leave_start_date, '2026-04-08' AS leave_end_date
+    UNION ALL SELECT 'lin@scottjones.med', '2026-04-15', '2026-04-16'
+    UNION ALL SELECT 'gastner@scottjones.med', '2026-04-10', '2026-04-11'
+    UNION ALL SELECT 'gastner@scottjones.med', '2026-04-20', '2026-04-22'
 ) s
-JOIN users u ON u.email = 'gastner@scottjones.med'
+JOIN users u ON u.email = s.email
 JOIN doctors d ON d.user_id = u.id
 LEFT JOIN doctor_leaves dl
     ON dl.doctor_id = d.id
