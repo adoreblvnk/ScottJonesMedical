@@ -69,7 +69,9 @@ class DoctorDashboardController extends BaseController {
             ");
             $stmt->execute([$doctorId]);
             $bookedEvents = array_map(fn($app) => [
-                'id' => 'app_' . $app['id'], 'start' => $app['start'], 'end' => $app['end'],
+                'id' => 'app_' . $app['id'], 
+                'start' => str_replace(' ', 'T', $app['start']), 
+                'end' => str_replace(' ', 'T', $app['end']),
                 'title' => htmlspecialchars($app['patient_name']), 'color' => '#0B3B24', 'textColor' => '#F4F4F0',
                 'extendedProps' => ['type' => 'appointment', 'patient_id' => $app['patient_id'], 'patient_name' => $app['patient_name'], 'reason' => $app['reason'], 'notes' => $app['notes']]
             ], $stmt->fetchAll());
@@ -82,7 +84,7 @@ class DoctorDashboardController extends BaseController {
             ], $stmt->fetchAll());
 
             $this->json(array_merge($bookedEvents, $leaveEvents));
-        } catch (PDOException $e) {
+        } catch (\Throwable $e) {
             $this->json(['error' => $e->getMessage()], 500);
         }
     }
@@ -110,8 +112,8 @@ class DoctorDashboardController extends BaseController {
             $stmt = $this->db->prepare("INSERT INTO doctor_leaves (doctor_id, leave_start_date, leave_end_date) VALUES (?, ?, ?)");
             $stmt->execute([$doctorId, $start, $end]);
             $this->json(['success' => true]);
-        } catch (PDOException $e) {
-            $this->json(['success' => false, 'message' => 'Database error'], 500);
+        } catch (\Throwable $e) {
+            $this->json(['success' => false, 'message' => 'Database error: ' . $e->getMessage()], 500);
         }
     }
 
@@ -128,8 +130,8 @@ class DoctorDashboardController extends BaseController {
             $stmt = $this->db->prepare("UPDATE appointments SET status = 'cancelled' WHERE id = ? AND doctor_id = ?");
             $stmt->execute([$id, $doctorId]);
             $this->json(['success' => true]);
-        } catch (PDOException $e) {
-            $this->json(['success' => false, 'message' => 'Database error'], 500);
+        } catch (\Throwable $e) {
+            $this->json(['success' => false, 'message' => 'Database error: ' . $e->getMessage()], 500);
         }
     }
 
@@ -146,8 +148,8 @@ class DoctorDashboardController extends BaseController {
             $stmt = $this->db->prepare("DELETE FROM doctor_leaves WHERE id = ? AND doctor_id = ?");
             $stmt->execute([$id, $doctorId]);
             $this->json(['success' => true]);
-        } catch (PDOException $e) {
-            $this->json(['success' => false, 'message' => 'Database error'], 500);
+        } catch (\Throwable $e) {
+            $this->json(['success' => false, 'message' => 'Database error: ' . $e->getMessage()], 500);
         }
     }
 }

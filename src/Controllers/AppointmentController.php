@@ -18,7 +18,9 @@ class AppointmentController extends BaseController {
             $stmt = $this->db->prepare("SELECT patient_id, start_time as start, end_time as end FROM appointments WHERE doctor_id = ? AND status != 'cancelled'");
             $stmt->execute([$doctorId]);
             $bookedEvents = array_map(fn($app) => [
-                'start' => $app['start'], 'end' => $app['end'], 'title' => 'Booked',
+                'start' => str_replace(' ', 'T', $app['start']), 
+                'end' => str_replace(' ', 'T', $app['end']), 
+                'title' => 'Booked',
                 'color' => '#121212', 'textColor' => '#F4F4F0',
                 'extendedProps' => ['isOwn' => (isset($_SESSION['user_id']) && $app['patient_id'] == $_SESSION['user_id'])]
             ], $stmt->fetchAll());
@@ -31,7 +33,7 @@ class AppointmentController extends BaseController {
             ], $stmt->fetchAll());
 
             $this->json(array_merge($bookedEvents, $leaveEvents));
-        } catch (PDOException $e) {
+        } catch (\Throwable $e) {
             $this->json(['error' => $e->getMessage()], 500);
         }
     }
@@ -77,7 +79,7 @@ class AppointmentController extends BaseController {
 
             $this->db->commit();
             $this->json(['success' => true]);
-        } catch (Exception $e) {
+        } catch (\Throwable $e) {
             if ($this->db->inTransaction()) $this->db->rollBack();
             $this->json(['success' => false, 'message' => $e->getMessage()]);
         }
@@ -127,7 +129,7 @@ class AppointmentController extends BaseController {
             if (!$app) throw new Exception("Not found.");
 
             $now = new \DateTime();
-            if ((new \DateTime($app['start_time'])->getTimestamp() - $now->getTimestamp()) / 3600 < 24) throw new Exception("Cannot reschedule within 24h.");
+            if (((new \DateTime($app['start_time']))->getTimestamp() - $now->getTimestamp()) / 3600 < 24) throw new Exception("Cannot reschedule within 24h.");
 
             $newStartDT = new \DateTime($newStart);
             $newEndDT = (clone $newStartDT)->modify('+30 minutes');
@@ -149,7 +151,7 @@ class AppointmentController extends BaseController {
 
             $this->db->commit();
             $this->json(['success' => true]);
-        } catch (Exception $e) {
+        } catch (\Throwable $e) {
             if ($this->db->inTransaction()) $this->db->rollBack();
             $this->json(['success' => false, 'message' => $e->getMessage()]);
         }
