@@ -29,13 +29,13 @@ jobs:
           key: ${{ secrets.GCP_SSH_PRIVATE_KEY }}
           port: ${{ secrets.GCP_VM_PORT != '' && secrets.GCP_VM_PORT || '22' }}
           source: Dockerfile,compose.yaml,composer.json,composer.lock,public,src,views,includes,config,.env.example
-          target: ${{ secrets.GCP_DEPLOY_PATH }}
+          target: /opt/scottjonesmedical
           overwrite: true
 
       - name: Deploy on VM
         uses: appleboy/ssh-action@v1.0.3
         env:
-          DEPLOY_PATH: ${{ secrets.GCP_DEPLOY_PATH }}
+          DEPLOY_PATH: /opt/scottjonesmedical
           PROD_ENV_FILE: ${{ secrets.PROD_ENV_FILE }}
         with:
           host: ${{ secrets.GCP_VM_HOST }}
