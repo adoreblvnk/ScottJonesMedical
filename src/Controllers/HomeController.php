@@ -11,4 +11,7 @@ class HomeController extends BaseController {
     public function aiMatcher(): void {
         $this->render('ai-matcher');
     }
+    public function about(): void {
+        $this->render('about');
+    }
 }

@@ -54,6 +54,10 @@ switch ($route) {
         $controller = new HomeController($db);
         $controller->home();
         break;
+    case 'about':
+        $controller = new HomeController($db);
+        $controller->about();
+        break;
     case 'blog':
         $controller = new BlogController($db);
         $controller->index();
