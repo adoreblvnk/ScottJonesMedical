@@ -110,17 +110,33 @@ h3 { font-size: 2rem; font-weight: 700; }
     box-shadow: 6px 6px 0px var(--color-obsidian);
     background-color: var(--color-safety-vermilion);
     color: var(--color-alabaster);
-    border-color: var(--color-obsidian);
 }
 
-.btn-brutal-primary {
+.btn-brutal.btn-brutal-primary {
     background-color: var(--color-safety-vermilion);
     color: var(--color-alabaster);
 }
 
-.btn-brutal-primary:hover {
+.btn-brutal.btn-brutal-primary:hover {
     background-color: var(--color-obsidian);
-    color: var(--color-alabaster);
+}
+
+.btn-brutal.btn-brutal-danger {
+    background-color: var(--color-safety-vermilion);
+    color: white;
+}
+
+.btn-brutal.btn-brutal-danger:hover {
+    background-color: var(--color-obsidian);
+}
+
+.btn-brutal.btn-brutal-dark {
+    background-color: var(--color-obsidian);
+    color: white;
+}
+
+.btn-brutal.btn-brutal-dark:hover {
+    background-color: var(--color-safety-vermilion);
 }
 
 /* Doctor Cards */
@@ -263,6 +279,15 @@ label {
     pointer-events: none;
 }
 
+.card-brutal {
+    background-color: var(--color-alabaster);
+    border: 3px solid var(--color-obsidian);
+    padding: 2.5rem;
+    box-shadow: 8px 8px 0px var(--color-obsidian);
+}
+
+/* ... existing styles ... */
+
 .brutal-toast {
     background-color: var(--color-alabaster);
     color: var(--color-obsidian);
@@ -277,6 +302,29 @@ label {
     pointer-events: auto;
     animation: slideIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
 }
+
+/* ... */
+
+.brutal-modal-card {
+    background: var(--color-alabaster);
+    border: 3px solid var(--color-obsidian);
+    padding: 3rem;
+    max-width: 500px;
+    width: 90%;
+    box-shadow: 12px 12px 0px var(--color-obsidian);
+    text-align: center;
+    animation: modalPop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* ... */
+
+.ops-section, .intel-section, .diagnostics-chart {
+    border: 3px solid var(--color-obsidian) !important;
+    box-shadow: 8px 8px 0 var(--color-obsidian) !important;
+    background-color: var(--color-alabaster);
+    padding: 2.5rem;
+}
+
 
 .brutal-toast.success { border-color: var(--color-deep-forest); }
 .brutal-toast.error { border-color: var(--color-safety-vermilion); }
