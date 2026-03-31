@@ -1,11 +1,11 @@
 <?php require_once __DIR__ . '/../includes/header.php'; ?>
 
 <div class="container py-5">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1 class="display-5" style="font-family: 'Cabinet Grotesk', sans-serif;">Manage Blogs</h1>
-        <div>
-            <a href="/doctor/dashboard" class="btn-brutal me-2 text-decoration-none">Back to Dashboard</a>
-            <a href="/doctor/blogs/add" class="btn-brutal btn-brutal-primary text-decoration-none">Write New Post</a>
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-4 mb-5">
+        <h1 class="display-5 mb-0" style="font-family: 'Cabinet Grotesk', sans-serif;">Manage Blogs</h1>
+        <div class="d-flex flex-column flex-sm-row gap-3">
+            <a href="/doctor/dashboard" class="btn-brutal text-decoration-none text-center">Back to Dashboard</a>
+            <a href="/doctor/blogs/add" class="btn-brutal btn-brutal-primary text-decoration-none text-center">Write New Post</a>
         </div>
     </div>
 

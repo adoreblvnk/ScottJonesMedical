@@ -384,6 +384,34 @@ label {
     margin: 0 !important; /* Remove whitespace between events */
 }
 
+/* FullCalendar Toolbar Responsiveness & Wrap Fixes */
+.fc .fc-toolbar {
+    gap: 1.5rem; /* Add gap between toolbar chunks */
+    flex-wrap: wrap;
+}
+
+.fc .fc-toolbar-chunk:first-child {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.fc .fc-toolbar-chunk:first-child .fc-button-group {
+    display: flex;
+    flex: 0 0 auto; /* Prevent the button group from growing */
+}
+
+.fc .fc-toolbar-chunk:first-child .fc-button-group .fc-button {
+    /* Shorter horizontal width for left/right arrows */
+    padding-left: 0.6rem !important;
+    padding-right: 0.6rem !important;
+}
+
+.fc .fc-toolbar-chunk:first-child .fc-today-button {
+    flex: 1 1 auto;
+    margin-left: 0 !important;
+}
+
 .fc-timegrid-event-harness {
     margin: 0 !important; /* Ensure it fills the full width of the slot */
 }

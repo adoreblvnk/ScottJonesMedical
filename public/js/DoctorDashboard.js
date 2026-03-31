@@ -10,17 +10,71 @@ export default class DoctorDashboard extends Component {
         super(props);
         this.calendarRef = createRef();
         this.chartRef = createRef();
+        this.viewportProbeRef = createRef();
+        this.resizeDebounceTimer = null;
         this.calendar = null;
         this.chart = null;
         this.state = {
             selectedEvent: null,
-            loading: false
+            loading: false,
+            isMobileScheduler: null
         };
     }
 
     componentDidMount() {
         this.initChart();
-        this.initCalendar();
+        this.syncSchedulerMode();
+        window.addEventListener('resize', this.handleResize);
+    }
+
+    componentWillUnmount() {
+        window.removeEventListener('resize', this.handleResize);
+        if (this.resizeDebounceTimer) {
+            clearTimeout(this.resizeDebounceTimer);
+        }
+    }
+
+    handleResize = () => {
+        if (this.resizeDebounceTimer) {
+            clearTimeout(this.resizeDebounceTimer);
+        }
+        this.resizeDebounceTimer = setTimeout(() => {
+            this.syncSchedulerMode();
+        }, 150);
+    }
+
+    detectBootstrapMobileViewport() {
+        const probe = this.viewportProbeRef.current;
+        if (probe) {
+            return window.getComputedStyle(probe).display === 'none';
+        }
+
+        const fallbackProbe = document.createElement('div');
+        fallbackProbe.className = 'd-none d-lg-block';
+        document.body.appendChild(fallbackProbe);
+        const isHidden = window.getComputedStyle(fallbackProbe).display === 'none';
+        document.body.removeChild(fallbackProbe);
+        return isHidden;
+    }
+
+    syncSchedulerMode() {
+        const nextMobileState = this.detectBootstrapMobileViewport();
+        if (nextMobileState === this.state.isMobileScheduler) {
+            return;
+        }
+
+        if (nextMobileState) {
+            if (this.calendar) {
+                this.calendar.destroy();
+                this.calendar = null;
+            }
+            this.setState({ isMobileScheduler: true, selectedEvent: null });
+            return;
+        }
+
+        this.setState({ isMobileScheduler: false, selectedEvent: null }, () => {
+            this.initCalendar();
+        });
     }
 
     initChart() {
@@ -196,7 +250,7 @@ export default class DoctorDashboard extends Component {
 
     render() {
         const { doctor, userName, analytics, stats } = this.props;
-        const { selectedEvent, loading } = this.state;
+        const { selectedEvent, loading, isMobileScheduler } = this.state;
 
         let eventTimeDisplay = '';
         if (selectedEvent) {
@@ -213,6 +267,13 @@ export default class DoctorDashboard extends Component {
 
         return html`
             <div class="doctor-flow-container">
+                <div 
+                    ref=${this.viewportProbeRef}
+                    class="d-none d-lg-block"
+                    aria-hidden="true"
+                    style="position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none;"
+                ></div>
+
                 <!-- COMMAND CENTER (STATS) -->
                 <div class="row g-4 mb-5">
                     <div class="col-md-6">
@@ -237,13 +298,28 @@ export default class DoctorDashboard extends Component {
                 <div class="row g-5">
                     <!-- STRATEGIC OVERVIEW (CALENDAR) -->
                     <div class="col-xl-8">
-                        <div class="ops-section border-brutal shadow-brutal bg-white p-4 h-100">
-                            <div class="d-flex justify-content-between align-items-center mb-4 border-bottom-brutal pb-3">
-                                <h2 class="font-display mb-0 fs-4">Schedule</h2>
-                                <span class="font-body fw-bold text-uppercase small">Dr. ${userName} | ${doctor.clinic_name}</span>
+                        ${isMobileScheduler ? html`
+                            <div class="border-brutal shadow-brutal bg-white p-4 h-100 d-flex flex-column align-items-center justify-content-center text-center">
+                                <div class="mb-4 opacity-25">
+                                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                                    </svg>
+                                </div>
+                                <h2 class="font-display mb-3 fs-4">Desktop Required</h2>
+                                <p class="font-body text-muted fw-bold max-w-md">Schedule management and operations overview require a larger display. Please access this dashboard from a desktop or tablet device.</p>
                             </div>
-                            <div ref=${this.calendarRef}></div>
-                        </div>
+                        ` : html`
+                            <div class="ops-section border-brutal shadow-brutal bg-white p-4 h-100">
+                                <div class="d-flex justify-content-between align-items-center mb-4 border-bottom-brutal pb-3">
+                                    <h2 class="font-display mb-0 fs-4">Schedule</h2>
+                                    <span class="font-body fw-bold text-uppercase small">Dr. ${userName} | ${doctor.clinic_name}</span>
+                                </div>
+                                <div ref=${this.calendarRef}></div>
+                            </div>
+                        `}
                     </div>
 
                     <!-- TACTICAL INTEL (SIDEBAR) -->
