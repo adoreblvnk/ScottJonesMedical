@@ -7,7 +7,17 @@ use Sjm\Services\EmailService;
 
 class AuthController extends BaseController {
 
+    private function isPasswordComplex(string $password): bool {
+        $uppercase = preg_match('@[A-Z]@', $password);
+        $lowercase = preg_match('@[a-z]@', $password);
+        $number    = preg_match('@[0-9]@', $password);
+        $specialChars = preg_match('@[^\w]@', $password);
+        return $uppercase && $lowercase && $number && $specialChars && strlen($password) >= 8;
+    }
+
+
     public function login(): void {
+        $error = null;
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $email = filter_input(INPUT_POST, 'email', FILTER_SANITIZE_EMAIL);
             $password = $_POST['password'] ?? '';
@@ -36,19 +46,14 @@ class AuthController extends BaseController {
     }
 
     public function register(): void {
+        $error = null;
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $full_name = htmlspecialchars($_POST['full_name'] ?? '');
             $email = filter_input(INPUT_POST, 'email', FILTER_SANITIZE_EMAIL);
             $password = $_POST['password'] ?? '';
 
             if ($full_name && $email && $password) {
-                // Password complexity check
-                $uppercase = preg_match('@[A-Z]@', $password);
-                $lowercase = preg_match('@[a-z]@', $password);
-                $number    = preg_match('@[0-9]@', $password);
-                $specialChars = preg_match('@[^\w]@', $password);
-
-                if(!$uppercase || !$lowercase || !$number || !$specialChars || strlen($password) < 8) {
+                if(!$this->isPasswordComplex($password)) {
                     $error = "Password must be at least 8 characters long and include at least one uppercase letter, one number, and one special character.";
                 } else {
                     $stmt = $this->db->prepare("SELECT id FROM users WHERE email = ?");
@@ -74,6 +79,8 @@ class AuthController extends BaseController {
     }
 
     public function forgotPwd(): void {
+        $error = null;
+        $success = null;
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $email = filter_input(INPUT_POST, 'email', FILTER_SANITIZE_EMAIL);
             if ($email) {
@@ -119,12 +126,7 @@ class AuthController extends BaseController {
                     $confirm_password = $_POST['confirm_password'] ?? '';
 
                     if ($password && $password === $confirm_password) {
-                        $uppercase = preg_match('@[A-Z]@', $password);
-                        $lowercase = preg_match('@[a-z]@', $password);
-                        $number    = preg_match('@[0-9]@', $password);
-                        $specialChars = preg_match('@[^\w]@', $password);
-
-                        if(!$uppercase || !$lowercase || !$number || !$specialChars || strlen($password) < 8) {
+                        if(!$this->isPasswordComplex($password)) {
                             $error = "Password must be at least 8 characters long and include at least one uppercase letter, one number, and one special character.";
                         } else {
                             $hash = password_hash($password, PASSWORD_DEFAULT);

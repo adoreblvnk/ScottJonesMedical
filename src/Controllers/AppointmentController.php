@@ -37,8 +37,9 @@ class AppointmentController extends BaseController {
     }
 
     public function create(): void {
+        $this->requirePost(true);
         $this->requireRole('patient', true);
-        $input = json_decode(file_get_contents('php://input'), true);
+        $input = $this->getJsonInput();
         $doctorId = $input['doctor_id'] ?? null;
         $start = $input['start_time'] ?? null;
         $reason = htmlspecialchars($input['reason'] ?? '');
@@ -83,8 +84,9 @@ class AppointmentController extends BaseController {
     }
 
     public function cancel(): void {
+        $this->requirePost(true);
         $this->requireRole('patient', true);
-        $input = json_decode(file_get_contents('php://input'), true);
+        $input = $this->getJsonInput();
         $id = $input['appointment_id'] ?? null;
         if (!$id) $this->json(['success' => false, 'message' => 'Missing ID']);
 
@@ -110,8 +112,9 @@ class AppointmentController extends BaseController {
     }
 
     public function reschedule(): void {
+        $this->requirePost(true);
         $this->requireRole('patient', true);
-        $input = json_decode(file_get_contents('php://input'), true);
+        $input = $this->getJsonInput();
         $id = $input['appointment_id'] ?? null;
         $newStart = $input['new_start_time'] ?? null;
         if (!$id || !$newStart) $this->json(['success' => false, 'message' => 'Missing data']);

@@ -25,26 +25,25 @@ class AIService extends BaseController {
 
         try {
             $client = Gemini::client($apiKey);
-            $model = 'gemini-1.5-flash-latest';
-            error_log("Attempting to use Gemini model: $model");
-
+            $model = 'gemini-3-flash-preview';
+            
             $prompt = "Analyze symptoms: '$symptoms'. Recommend ONE specialty from: Cardiology, Neurology, Pediatrics, Dermatology, Orthopedics, General Practice, Oncology. JSON format: {\"specialty\": \"Name\", \"explanation\": \"Reason\"}";
 
             $generationConfig = new GenerationConfig(
                 responseMimeType: ResponseMimeType::APPLICATION_JSON
             );
-
+            
             $response = $client->generativeModel(model: $model)
                 ->withGenerationConfig($generationConfig)
                 ->generateContent($prompt);
 
             $parsed = $response->json();
             
-            if ($parsed && isset($parsed['specialty'])) {
+            if ($parsed && isset($parsed->specialty)) {
                 $usage = $response->usageMetadata;
                 $this->json([
-                    'specialty' => $parsed['specialty'],
-                    'explanation' => $parsed['explanation'],
+                    'specialty' => $parsed->specialty,
+                    'explanation' => $parsed->explanation,
                     'stats' => [
                         'prompt_tokens' => $usage->promptTokenCount,
                         'candidates_tokens' => $usage->candidatesTokenCount,
@@ -53,15 +52,9 @@ class AIService extends BaseController {
                 ]);
                 return;
             }
-        } catch (ErrorException $e) {
-            $errorMessage = $e->getMessage();
-            error_log("Gemini API Error: $errorMessage");
-            $this->json(['error' => "Gemini API Error: $errorMessage"], 500);
-            return;
-        } catch (\Exception $e) {
-            $errorMessage = $e->getMessage();
-            error_log("General Error: $errorMessage");
-            $this->json(['error' => "An unexpected error occurred: $errorMessage"], 500);
+        } catch (\Throwable $e) { 
+            error_log("AI Service Error: " . $e->getMessage());
+            $this->json(['error' => 'The AI symptom analysis failed. Please try again later.'], 500);
             return;
         }
 

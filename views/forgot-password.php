@@ -1,7 +1,4 @@
-<?php
-// /views/forgot-password.php
-require_once __DIR__ . '/../includes/header.php';
-?>
+
 
 <div class="container py-5 d-flex justify-content-center align-items-center" style="min-height: 70vh;">
     <div class="border-brutal shadow-brutal bg-white p-5" style="max-width: 500px; width: 100%;">
@@ -37,4 +34,4 @@ require_once __DIR__ . '/../includes/header.php';
     </div>
 </div>
 
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>
+

@@ -1,6 +1,4 @@
-<?php
-require_once __DIR__ . '/../includes/header.php';
-?>
+
 
 <div class="container py-5" aria-labelledby="blog-heading">
     <h1 id="blog-heading" class="mb-4 display-4" style="font-family: 'Cabinet Grotesk', sans-serif;">Health & Wellness Insights</h1>
@@ -38,4 +36,4 @@ require_once __DIR__ . '/../includes/header.php';
     article a:focus-visible { outline: 3px solid #121212; outline-offset: 2px; }
 </style>
 
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>
+

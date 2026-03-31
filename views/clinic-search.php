@@ -1,5 +1,4 @@
 <?php
-require_once __DIR__ . '/../includes/header.php';
 // Clinic data is now passed from ClinicController as $clinics
 ?>
 
@@ -119,4 +118,4 @@ $mapsApiKey = getenv('GOOGLE_MAPS_API_KEY') ?: 'YOUR_API_KEY_HERE';
     }
 </style>
 
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>
+

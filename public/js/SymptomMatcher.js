@@ -76,6 +76,19 @@ export default class SymptomMatcher extends Component {
                         <h3 class="font-display text-accent mb-2">Recommended Specialty: ${result.specialty}</h3>
                         <p class="font-body fs-4 mb-4">${result.explanation}</p>
                         <a href="/directory?specialty=${encodeURIComponent(result.specialty)}" class="btn-brutal">Browse ${result.specialty} Specialists</a>
+                        
+                        ${result.stats && html`
+                            <div class="mt-4 border-top-brutal pt-3">
+                                <h4 class="font-display">Analysis Stats</h4>
+                                <ul class="font-body">
+                                    <li>Prompt Tokens: ${result.stats.prompt_tokens}</li>
+                                    <li>Response Tokens: ${result.stats.candidates_tokens}</li>
+                                    <li>Total Tokens: ${result.stats.total_tokens}</li>
+                                </ul>
+                            </div>
+                        `}
+
+                        <p class="font-body mt-3 mb-0">AI analysis powered by <strong>Google's Gemini 3 Flash</strong>.</p>
                     </div>
                 `}
             </div>

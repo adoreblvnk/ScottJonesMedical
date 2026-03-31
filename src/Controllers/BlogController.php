@@ -5,6 +5,14 @@ use PDO;
 
 class BlogController extends BaseController {
 
+    private function getDoctorId(): ?int {
+        $stmt = $this->db->prepare("SELECT id FROM doctors WHERE user_id = ?");
+        $stmt->execute([$_SESSION['user_id']]);
+        $doctor = $stmt->fetch();
+        return $doctor ? (int)$doctor['id'] : null;
+    }
+
+
     public function index(): void {
         $stmt = $this->db->query("
             SELECT b.*, u.full_name as doctor_name 
@@ -16,13 +24,11 @@ class BlogController extends BaseController {
 
     public function doctorIndex(): void {
         $this->requireRole('doctor');
-        $stmt = $this->db->prepare("SELECT id FROM doctors WHERE user_id = ?");
-        $stmt->execute([$_SESSION['user_id']]);
-        $doctor = $stmt->fetch();
-        if (!$doctor) die("Doctor profile not found.");
+        $doctorId = $this->getDoctorId();
+        if (!$doctorId) die("Doctor profile not found.");
 
         $stmt = $this->db->prepare("SELECT * FROM blogs WHERE doctor_id = ? ORDER BY created_at DESC");
-        $stmt->execute([$doctor['id']]);
+        $stmt->execute([$doctorId]);
         $this->render('doctor-blogs', ['blogs' => $stmt->fetchAll()]);
     }
 
@@ -31,12 +37,10 @@ class BlogController extends BaseController {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $title = trim($_POST['title'] ?? '');
             $content = trim($_POST['content'] ?? '');
-            $stmt = $this->db->prepare("SELECT id FROM doctors WHERE user_id = ?");
-            $stmt->execute([$_SESSION['user_id']]);
-            $doctor = $stmt->fetch();
-            if ($doctor && $title && $content) {
+            $doctorId = $this->getDoctorId();
+            if ($doctorId && $title && $content) {
                 $stmt = $this->db->prepare("INSERT INTO blogs (doctor_id, title, content) VALUES (?, ?, ?)");
-                $stmt->execute([$doctor['id'], $title, $content]);
+                $stmt->execute([$doctorId, $title, $content]);
                 header('Location: /doctor/blogs');
                 exit;
             }
@@ -47,11 +51,9 @@ class BlogController extends BaseController {
     public function edit(): void {
         $this->requireRole('doctor');
         $blog_id = $GLOBALS['routeParam'];
-        $stmt = $this->db->prepare("SELECT id FROM doctors WHERE user_id = ?");
-        $stmt->execute([$_SESSION['user_id']]);
-        $doctor = $stmt->fetch();
+        $doctorId = $this->getDoctorId();
         $stmt = $this->db->prepare("SELECT * FROM blogs WHERE id = ? AND doctor_id = ?");
-        $stmt->execute([$blog_id, $doctor['id']]);
+        $stmt->execute([$blog_id, $doctorId]);
         $blog = $stmt->fetch();
         if (!$blog) die("Blog not found or unauthorized.");
 
@@ -69,16 +71,15 @@ class BlogController extends BaseController {
     }
     
     public function delete(): void {
+        $this->requirePost(true);
         $this->requireRole('doctor', true);
-        $input = json_decode(file_get_contents('php://input'), true);
+        $input = $this->getJsonInput();
         $id = $input['id'] ?? null;
         if ($id) {
-            $stmt = $this->db->prepare("SELECT id FROM doctors WHERE user_id = ?");
-            $stmt->execute([$_SESSION['user_id']]);
-            $doctor = $stmt->fetch();
-            if ($doctor) {
+            $doctorId = $this->getDoctorId();
+            if ($doctorId) {
                 $stmt = $this->db->prepare("DELETE FROM blogs WHERE id = ? AND doctor_id = ?");
-                $stmt->execute([$id, $doctor['id']]);
+                $stmt->execute([$id, $doctorId]);
                 $this->json(['success' => true]);
             }
         }

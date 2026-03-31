@@ -1,7 +1,4 @@
-<?php
-// /views/patient-profile.php
-require_once __DIR__ . '/../includes/header.php';
-?>
+
 
 <div class="container py-5">
     <div class="row justify-content-center">
@@ -109,4 +106,4 @@ require_once __DIR__ . '/../includes/header.php';
     </div>
 </div>
 
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>
+

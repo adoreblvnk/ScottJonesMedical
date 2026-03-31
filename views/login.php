@@ -1,7 +1,4 @@
-<?php
-// /views/login.php
-require_once __DIR__ . '/../includes/header.php';
-?>
+
 
 <div class="container py-5 d-flex justify-content-center align-items-center" style="min-height: 70vh;">
     <div class="border-brutal shadow-brutal bg-white p-5" style="max-width: 500px; width: 100%;">
@@ -37,19 +34,7 @@ require_once __DIR__ . '/../includes/header.php';
             <button type="submit" class="btn-brutal btn-brutal-primary w-100 text-center">Login</button>
         </form>
 
-        <script>
-            function togglePassword(id) {
-                const input = document.getElementById(id);
-                const btn = input.nextElementSibling;
-                if (input.type === 'password') {
-                    input.type = 'text';
-                    btn.textContent = 'Hide';
-                } else {
-                    input.type = 'password';
-                    btn.textContent = 'Show';
-                }
-            }
-        </script>
+
         
         <div class="mt-4 text-center border-top-brutal pt-3">
             <p class="font-body mb-0"><a href="/forgot-pwd" class="text-accent fw-bold text-decoration-none">Forgot your password?</a></p>
@@ -59,4 +44,4 @@ require_once __DIR__ . '/../includes/header.php';
     </div>
 </div>
 
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>
+

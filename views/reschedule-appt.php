@@ -1,7 +1,4 @@
-<?php
-// /views/reschedule-appt.php
-require_once __DIR__ . '/../includes/header.php';
-?>
+
 
 <link href='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.css' rel='stylesheet' />
 
@@ -48,4 +45,4 @@ require_once __DIR__ . '/../includes/header.php';
     );
 </script>
 
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>
+

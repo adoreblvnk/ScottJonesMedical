@@ -11,6 +11,7 @@ use Sjm\Controllers\AppointmentController;
 use Sjm\Controllers\AIService;
 use Sjm\Controllers\BlogController;
 use Sjm\Controllers\ClinicController;
+use Sjm\Controllers\HomeController;
 
 // Initialize Database
 $database = new Database();
@@ -50,7 +51,8 @@ if (count($routeParts) > 1 && ctype_digit(end($routeParts))) {
 switch ($route) {
     case 'home':
     case '':
-        require __DIR__ . '/../views/home.php';
+        $controller = new HomeController($db);
+        $controller->home();
         break;
     case 'blog':
         $controller = new BlogController($db);
@@ -81,7 +83,8 @@ switch ($route) {
         $controller->index();
         break;
     case 'ai-matcher':
-        require __DIR__ . '/../views/ai-matcher.php';
+        $controller = new HomeController($db);
+        $controller->aiMatcher();
         break;
     case 'login':
         $controller = new AuthController($db);

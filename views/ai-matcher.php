@@ -1,7 +1,4 @@
-<?php
-// /views/ai-matcher.php
-require_once __DIR__ . '/../includes/header.php';
-?>
+
 
 <div class="container py-5">
     <div class="row align-items-center mb-5 border-bottom-brutal pb-5">
@@ -29,4 +26,4 @@ require_once __DIR__ . '/../includes/header.php';
     render(html`<${SymptomMatcher} />`, document.getElementById('ai-matcher-app'));
 </script>
 
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>
+

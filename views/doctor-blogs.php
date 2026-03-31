@@ -1,4 +1,4 @@
-<?php require_once __DIR__ . '/../includes/header.php'; ?>
+
 
 <div class="container py-5">
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-4 mb-5">
@@ -61,4 +61,4 @@
     });
 </script>
 
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>
+

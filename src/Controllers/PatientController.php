@@ -9,6 +9,19 @@ use Dompdf\Options;
 
 class PatientController extends BaseController {
 
+    private function getPatientData(int $userId): array {
+        $stmt = $this->db->prepare("SELECT full_name, email FROM users WHERE id = ?");
+        $stmt->execute([$userId]);
+        $user = $stmt->fetch();
+
+        $stmt = $this->db->prepare("SELECT blood_type, allergies, past_medical_history FROM medical_records WHERE patient_id = ?");
+        $stmt->execute([$userId]);
+        $medicalRecord = $stmt->fetch();
+
+        return [$user, $medicalRecord];
+    }
+
+
     public function dashboard(): void {
         $this->requireRole('patient');
         
@@ -106,25 +119,14 @@ class PatientController extends BaseController {
         $this->requireRole('patient');
 
         $userId = $_SESSION['user_id'];
-        
-        $stmt = $this->db->prepare("SELECT full_name, email FROM users WHERE id = ?");
-        $stmt->execute([$userId]);
-        $user = $stmt->fetch();
-
-        $stmt = $this->db->prepare("SELECT blood_type, allergies, past_medical_history FROM medical_records WHERE patient_id = ?");
-        $stmt->execute([$userId]);
-        $medicalRecord = $stmt->fetch();
+        [$user, $medicalRecord] = $this->getPatientData($userId);
 
         $this->render('patient-profile', compact('user', 'medicalRecord'));
     }
 
     public function updateProfile(): void {
         $this->requireRole('patient');
-
-        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            header('Location: /patient/profile');
-            exit;
-        }
+        $this->requirePost();
 
         $userId = $_SESSION['user_id'];
         $fullName = trim($_POST['full_name'] ?? '');
@@ -178,8 +180,9 @@ class PatientController extends BaseController {
 
     public function deleteAccount(): void {
         $this->requireRole('patient');
+        $this->requirePost();
 
-        if ($_SERVER['REQUEST_METHOD'] !== 'POST' || empty($_POST['confirm_delete'])) {
+        if (empty($_POST['confirm_delete'])) {
             $_SESSION['error_message'] = "You must confirm account deletion.";
             header('Location: /patient/profile');
             exit;
@@ -219,14 +222,9 @@ class PatientController extends BaseController {
         $this->requireRole('patient');
 
         $userId = $_SESSION['user_id'];
-        
-        $stmt = $this->db->prepare("SELECT full_name, email FROM users WHERE id = ?");
-        $stmt->execute([$userId]);
-        $user = $stmt->fetch();
+        [$user, $medicalRecord] = $this->getPatientData($userId);
+        $medicalRecord = $medicalRecord ?: ['blood_type' => 'Unknown', 'allergies' => 'None recorded', 'past_medical_history' => 'None recorded'];
 
-        $stmt = $this->db->prepare("SELECT blood_type, allergies, past_medical_history FROM medical_records WHERE patient_id = ?");
-        $stmt->execute([$userId]);
-        $medicalRecord = $stmt->fetch() ?: ['blood_type' => 'Unknown', 'allergies' => 'None recorded', 'past_medical_history' => 'None recorded'];
 
         $stmt = $this->db->prepare("
             SELECT a.start_time, a.end_time, a.reason, a.status, a.notes, u.full_name as doctor_name, c.name as clinic_name, d.specialty

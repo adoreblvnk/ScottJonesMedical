@@ -8,6 +8,14 @@ use PDOException;
 
 class DoctorDashboardController extends BaseController {
 
+    private function getDoctorId(): ?int {
+        $stmt = $this->db->prepare("SELECT id FROM doctors WHERE user_id = ?");
+        $stmt->execute([$_SESSION['user_id']]);
+        $doctorId = $stmt->fetchColumn();
+        return $doctorId ? (int)$doctorId : null;
+    }
+
+
     public function dashboard(): void {
         $this->requireRole('doctor');
         $userName = $_SESSION['full_name'];
@@ -52,9 +60,7 @@ class DoctorDashboardController extends BaseController {
         $this->requireRole('doctor', true);
 
         try {
-            $stmt = $this->db->prepare("SELECT id FROM doctors WHERE user_id = ?");
-            $stmt->execute([$_SESSION['user_id']]);
-            $doctorId = $stmt->fetchColumn();
+            $doctorId = $this->getDoctorId();
 
             $stmt = $this->db->prepare("
                 SELECT a.id, a.patient_id, a.start_time as start, a.end_time as end, a.reason, a.notes, u.full_name as patient_name
@@ -82,19 +88,16 @@ class DoctorDashboardController extends BaseController {
     }
 
     public function setLeave(): void {
+        $this->requirePost(true);
         $this->requireRole('doctor', true);
-        if ($_SERVER['REQUEST_METHOD'] !== 'POST') $this->json(['success' => false, 'message' => 'Invalid method'], 405);
-
-        $input = json_decode(file_get_contents('php://input'), true);
+        $input = $this->getJsonInput();
         $start = $input['start_date'] ?? null;
         $end = $input['end_date'] ?? null;
 
         if (!$start || !$end) $this->json(['success' => false, 'message' => 'Missing dates']);
 
         try {
-            $stmt = $this->db->prepare("SELECT id FROM doctors WHERE user_id = ?");
-            $stmt->execute([$_SESSION['user_id']]);
-            $doctorId = $stmt->fetchColumn();
+            $doctorId = $this->getDoctorId();
 
             $stmt = $this->db->prepare("SELECT COUNT(*) FROM doctor_leaves WHERE doctor_id = ? AND (leave_start_date < ? AND leave_end_date > ?)");
             $stmt->execute([$doctorId, $end, $start]);
@@ -113,15 +116,14 @@ class DoctorDashboardController extends BaseController {
     }
 
     public function cancelAppointment(): void {
+        $this->requirePost(true);
         $this->requireRole('doctor', true);
-        $input = json_decode(file_get_contents('php://input'), true);
+        $input = $this->getJsonInput();
         $id = $input['appointment_id'] ?? null;
         if (!$id) $this->json(['success' => false, 'message' => 'Missing ID']);
 
         try {
-            $stmt = $this->db->prepare("SELECT id FROM doctors WHERE user_id = ?");
-            $stmt->execute([$_SESSION['user_id']]);
-            $doctorId = $stmt->fetchColumn();
+            $doctorId = $this->getDoctorId();
 
             $stmt = $this->db->prepare("UPDATE appointments SET status = 'cancelled' WHERE id = ? AND doctor_id = ?");
             $stmt->execute([$id, $doctorId]);
@@ -132,15 +134,14 @@ class DoctorDashboardController extends BaseController {
     }
 
     public function cancelLeave(): void {
+        $this->requirePost(true);
         $this->requireRole('doctor', true);
-        $input = json_decode(file_get_contents('php://input'), true);
+        $input = $this->getJsonInput();
         $id = $input['leave_id'] ?? null;
         if (!$id) $this->json(['success' => false, 'message' => 'Missing ID']);
 
         try {
-            $stmt = $this->db->prepare("SELECT id FROM doctors WHERE user_id = ?");
-            $stmt->execute([$_SESSION['user_id']]);
-            $doctorId = $stmt->fetchColumn();
+            $doctorId = $this->getDoctorId();
 
             $stmt = $this->db->prepare("DELETE FROM doctor_leaves WHERE id = ? AND doctor_id = ?");
             $stmt->execute([$id, $doctorId]);

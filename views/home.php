@@ -1,7 +1,4 @@
-<?php
-// /views/home.php
-require_once __DIR__ . '/../includes/header.php';
-?>
+
 
 <section class="hero-section text-center d-flex align-items-center justify-content-center">
     <div class="hero-overlay"></div>
@@ -34,4 +31,4 @@ require_once __DIR__ . '/../includes/header.php';
     </div>
 </section>
 
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>
+

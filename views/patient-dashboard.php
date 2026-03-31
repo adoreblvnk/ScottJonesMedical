@@ -1,7 +1,4 @@
-<?php
-// /views/patient-dashboard.php
-require_once __DIR__ . '/../includes/header.php';
-?>
+
 <?php if (isset($_GET['success']) && $_GET['success'] === 'rescheduled'): ?>
     <div class="notification-container">
         <div class="brutal-toast success" id="reschedule-success">
@@ -70,4 +67,4 @@ require_once __DIR__ . '/../includes/header.php';
     }
 </style>
 
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>
+

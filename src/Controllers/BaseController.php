@@ -13,7 +13,14 @@ abstract class BaseController {
      */
     protected function render(string $view, array $data = []): void {
         extract($data);
-        require __DIR__ . "/../../views/{$view}.php";
+        // Only include header and footer for non-email/non-pdf views
+        if (!str_starts_with($view, 'emails/') && !str_starts_with($view, 'pdf/')) {
+            require_once __DIR__ . "/../../includes/header.php";
+        }
+        require_once __DIR__ . "/../../views/{$view}.php";
+        if (!str_starts_with($view, 'emails/') && !str_starts_with($view, 'pdf/')) {
+            require_once __DIR__ . "/../../includes/footer.php";
+        }
     }
 
     /**
@@ -52,5 +59,20 @@ abstract class BaseController {
                 exit;
             }
         }
+    }
+
+    protected function requirePost(bool $isApi = false): void {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            if ($isApi) {
+                $this->json(['success' => false, 'message' => 'Method not allowed'], 405);
+            } else {
+                http_response_code(405);
+                exit('Method Not Allowed');
+            }
+        }
+    }
+
+    protected function getJsonInput(): ?array {
+        return json_decode(file_get_contents('php://input'), true);
     }
 }
