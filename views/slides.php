@@ -466,12 +466,12 @@
             content: html`
                 <div class="grid-2">
                     <div class="diagram-box bg-white">
-                        <h2 class="fw-bold font-display text-accent mb-3">Custom, Modular Framework</h2>
-                        <p class="fs-4">Instead of a heavy pre-built framework, we designed our own. Every feature lives in a dedicated file, allowing 5 team members to code simultaneously without causing Git merge conflicts.</p>
+                        <h2 class="fw-bold font-display text-accent mb-3">Modularity & Velocity</h2>
+                        <p class="fs-4">By enforcing strict 'one-feature-one-file' domain isolation (e.g., Bookings vs. Blogs), 5 engineers could code in parallel. This decentralized approach practically eliminated <strong>Git merge conflicts</strong>.</p>
                     </div>
                     <div class="diagram-box bg-white">
                         <h2 class="fw-bold font-display text-accent mb-3">Stateless App Nodes</h2>
-                        <p class="fs-4">Sessions are stored in MySQL via <code class="text-dark bg-transparent">Zebra_Session</code>. Deploying to GCE VMs allowed us to keep database latency low.</p>
+                        <p class="fs-4">We traded fast local file I/O for database-backed sessions via <code class="text-dark bg-transparent fw-bold px-0">Zebra_Session</code>. Storing state in the <code class="text-dark bg-transparent fw-bold px-0">session_data</code> table adds a minor DB read but guarantees scalability.</p>
                     </div>
                 </div>
                 <div class="diagram-box bg-obsidian text-white text-center mt-4" style="box-shadow: 12px 12px 0px #E63946;">
