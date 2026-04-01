@@ -111,6 +111,8 @@ class AuthController extends BaseController {
     public function resetPwd(): void {
         $token = $_GET['token'] ?? '';
         $invalid_token = true;
+        $error = null;
+        $success = null;
 
         if ($token) {
             $stmt = $this->db->prepare("SELECT user_id, expires_at FROM password_resets WHERE token = ?");

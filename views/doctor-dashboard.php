@@ -1,7 +1,5 @@
 
 
-<link href='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.css' rel='stylesheet' />
-
 <div class="container py-5">
     <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center mb-5 gap-4">
         <h1 class="font-display mb-0">Doctor <span class="text-accent">Dashboard</span></h1>

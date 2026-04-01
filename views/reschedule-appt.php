@@ -1,7 +1,5 @@
 
 
-<link href='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.css' rel='stylesheet' />
-
 <div class="container py-5">
     <div class="row mb-5">
         <div class="col-lg-12">

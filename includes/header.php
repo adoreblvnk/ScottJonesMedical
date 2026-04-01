@@ -31,7 +31,7 @@
 <body>
     <div class="noise-overlay"></div>
     <header class="border-bottom-brutal">
-        <nav class="navbar navbar-expand-xl py-3">
+        <nav class="navbar navbar-expand-xxl py-3">
             <div class="container">
                 <a class="navbar-brand text-uppercase fw-bold d-flex align-items-center gap-2" href="/">
                     <img src="/images/logo.png" alt="Logo" height="32" class="d-inline-block align-top">
