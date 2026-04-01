@@ -25,7 +25,7 @@ FROM (
     UNION ALL SELECT 'doctor', 'Michael Thorsten Gastner', 'gastner@scottjones.med', '$2y$10$XY0zfZ3680n6JLaNnVz1H.rFC5.805XT.VP/Yy2R.VxT4/KqDUrQq'
     UNION ALL SELECT 'patient', 'John Doe', 'john@example.com', '$2y$10$dSens8dFl5BeB5pZbIWK8eksFXygLQeGmavtl4PyXdnu8i9JvEz46'
     UNION ALL SELECT 'patient', 'Jane Edge', 'jane.edge@example.com', '$2y$10$dSens8dFl5BeB5pZbIWK8eksFXygLQeGmavtl4PyXdnu8i9JvEz46'
-) s
+) s 
 LEFT JOIN users u ON u.email = s.email
 WHERE u.id IS NULL;
 
