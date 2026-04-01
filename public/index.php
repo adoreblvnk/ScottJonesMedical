@@ -90,6 +90,10 @@ switch ($route) {
         $controller = new HomeController($db);
         $controller->aiMatcher();
         break;
+    case 'slides':
+        $controller = new HomeController($db);
+        $controller->slides();
+        break;
     case 'login':
         $controller = new AuthController($db);
         $controller->login();
