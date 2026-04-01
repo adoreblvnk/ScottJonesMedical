@@ -9,10 +9,9 @@ class AuthController extends BaseController {
 
     private function isPasswordComplex(string $password): bool {
         $uppercase = preg_match('@[A-Z]@', $password);
-        $lowercase = preg_match('@[a-z]@', $password);
         $number    = preg_match('@[0-9]@', $password);
         $specialChars = preg_match('@[^\w]@', $password);
-        return $uppercase && $lowercase && $number && $specialChars && strlen($password) >= 8;
+        return $uppercase && $number && $specialChars && strlen($password) >= 8;
     }
 
 
@@ -54,7 +53,7 @@ class AuthController extends BaseController {
 
             if ($full_name && $email && $password) {
                 if(!$this->isPasswordComplex($password)) {
-                    $error = "Password must be at least 8 characters long and include at least one uppercase letter, one number, and one special character.";
+                    $error = "Password must be at least 8 characters long and include at least one uppercase letter, one number, and one symbol.";
                 } else {
                     $stmt = $this->db->prepare("SELECT id FROM users WHERE email = ?");
                     $stmt->execute([$email]);
@@ -127,7 +126,7 @@ class AuthController extends BaseController {
 
                     if ($password && $password === $confirm_password) {
                         if(!$this->isPasswordComplex($password)) {
-                            $error = "Password must be at least 8 characters long and include at least one uppercase letter, one number, and one special character.";
+                            $error = "Password must be at least 8 characters long and include at least one uppercase letter, one number, and one symbol.";
                         } else {
                             $hash = password_hash($password, PASSWORD_DEFAULT);
                             $stmt = $this->db->prepare("UPDATE users SET password_hash = ? WHERE id = ?");

@@ -34,7 +34,12 @@
                             <input type="password" name="password" id="password" class="form-control form-control-brutal w-100" autocomplete="new-password" required autofocus>
                             <button type="button" class="password-toggle" onclick="togglePassword('password')">Show</button>
                         </div>
-                        <small class="form-text text-muted">Minimum 8 characters, must contain at least one uppercase letter, one lowercase letter, one number, and one special character.</small>
+                        <div id="password-requirements" class="mt-2 font-body" style="font-size: 0.9rem;">
+                            <div id="req-length" class="requirement text-muted">● Min 8 characters</div>
+                            <div id="req-uppercase" class="requirement text-muted">● At least 1 uppercase letter</div>
+                            <div id="req-number" class="requirement text-muted">● At least 1 number</div>
+                            <div id="req-symbol" class="requirement text-muted">● At least 1 symbol</div>
+                        </div>
                     </div>
                     <div class="mb-4">
                         <label for="confirm_password">Confirm New Password</label>
@@ -45,6 +50,50 @@
                     </div>
                     <button type="submit" class="btn-brutal btn-brutal-primary w-100 text-center">Reset Password</button>
                 </form>
+
+                <style>
+                    .requirement.met {
+                        color: #198754 !important; /* Bootstrap success green */
+                        font-weight: 700;
+                    }
+                </style>
+
+                <script type="module">
+                    const passwordInput = document.getElementById('password');
+                    const form = document.querySelector('form');
+                    
+                    const requirements = {
+                        length: { el: document.getElementById('req-length'), regex: /.{8,}/ },
+                        uppercase: { el: document.getElementById('req-uppercase'), regex: /[A-Z]/ },
+                        number: { el: document.getElementById('req-number'), regex: /[0-9]/ },
+                        symbol: { el: document.getElementById('req-symbol'), regex: /[^A-Za-z0-9_]/ }
+                    };
+
+                    function validatePassword() {
+                        const val = passwordInput.value;
+                        let allMet = true;
+
+                        for (const key in requirements) {
+                            const met = requirements[key].regex.test(val);
+                            if (met) {
+                                requirements[key].el.classList.add('met');
+                            } else {
+                                requirements[key].el.classList.remove('met');
+                                allMet = false;
+                            }
+                        }
+                        return allMet;
+                    }
+
+                    passwordInput.addEventListener('input', validatePassword);
+
+                    form.addEventListener('submit', (e) => {
+                        if (!validatePassword()) {
+                            e.preventDefault();
+                            passwordInput.focus();
+                        }
+                    });
+                </script>
 
 
             <?php endif; ?>

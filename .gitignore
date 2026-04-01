@@ -28,7 +28,6 @@
 # ScottJonesMedical
 vendor/
 .env
-.playwright-mcp/
-
-# Local SSL Certs
 .certs/
+node_modules/
+.playwright-mcp/
