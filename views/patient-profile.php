@@ -90,7 +90,7 @@
                     <h2 class="h4 mb-3 text-danger font-body fw-bold">Danger Zone</h2>
                     <p>Permanently delete your account. For compliance with medical retention laws, your past records will be anonymized, but all future appointments will be cancelled and your login access revoked.</p>
                     
-                    <form action="/patient/profile/delete" method="POST" onsubmit="return confirm('Are you absolutely sure you want to delete your account? This action cannot be undone.');">
+                    <form action="/patient/profile/delete" method="POST" id="delete-profile-form">
                         <div class="form-check mb-3">
                             <input class="form-check-input" type="checkbox" value="1" id="confirm_delete" name="confirm_delete" required style="border: 2px solid #121212; border-radius: 0;">
                             <label class="form-check-label fw-bold text-danger" for="confirm_delete">
@@ -105,5 +105,19 @@
         </div>
     </div>
 </div>
+
+<script type="module">
+    import { modals } from '@components/Modals.js';
+
+    const deleteForm = document.getElementById('delete-profile-form');
+    if (deleteForm) {
+        deleteForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            modals.confirm('Are you absolutely sure you want to delete your account? This action cannot be undone.', () => {
+                deleteForm.submit();
+            });
+        });
+    }
+</script>
 
 
