@@ -26,6 +26,11 @@ try {
     die("Session initialization failed.");
 }
 
+//Generate CSRF Token
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+
 // Simple Router
 $route = isset($_GET['route']) ? rtrim($_GET['route'], '/') : 'home';
 

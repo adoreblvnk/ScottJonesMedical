@@ -179,12 +179,14 @@ export default class DoctorDashboard extends Component {
                 const response = await fetch('/api/doctor/leave', {
                     method: 'POST',
                     headers: { 
-                        'Content-Type': 'application/json' 
+                        'Content-Type': 'application/json',
+                        'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') ?? ''
                     },
                     body: JSON.stringify({
                         start_date: info.startStr,
                         end_date: info.endStr
-                    })
+                    }),
+                    credentials: 'same-origin'
                 });
                 
                 const result = await response.json();
@@ -207,9 +209,11 @@ export default class DoctorDashboard extends Component {
                 const response = await fetch('/api/doctor/appointments/cancel', {
                     method: 'POST',
                     headers: { 
-                        'Content-Type': 'application/json' 
+                        'Content-Type': 'application/json',
+                        'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') ?? '' 
                     },
-                    body: JSON.stringify({ appointment_id: id.replace('app_', '') })
+                    body: JSON.stringify({ appointment_id: id.replace('app_', '') }),
+                    credentials: 'same-origin'
                 });
                 const result = await response.json();
                 if (result.success) {
@@ -240,9 +244,11 @@ export default class DoctorDashboard extends Component {
                 const response = await fetch('/api/doctor/leave/cancel', {
                     method: 'POST',
                     headers: { 
-                        'Content-Type': 'application/json' 
+                        'Content-Type': 'application/json',
+                        'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') ?? ''
                     },
-                    body: JSON.stringify({ leave_id: id.replace('leave_', '') })
+                    body: JSON.stringify({ leave_id: id.replace('leave_', '') }),
+                    credentials: 'same-origin'
                 });
                 const result = await response.json();
                 if (result.success) {

@@ -27,6 +27,7 @@
                 <div class="card-body p-4 p-md-5">
                     <h2 class="h4 mb-4 font-body fw-bold">Update Information</h2>
                     <form action="/patient/profile/update" method="POST">
+                        <?= csrf_field() ?>
                         <div class="mb-3">
                             <label for="full_name" class="form-label fw-bold">Full Name</label>
                             <input type="text" class="form-control" id="full_name" name="full_name" autocomplete="name" value="<?= htmlspecialchars($user['full_name'] ?? '') ?>" required style="border: 2px solid #121212; border-radius: 0;">
@@ -86,11 +87,13 @@
 
             <!-- Danger Zone -->
             <div class="card border-brutal border-danger" style="border: 2px solid #E63946 !important; box-shadow: 4px 4px 0 rgba(230, 57, 70, 0.2); border-radius: 0;">
-                <div class="card-body p-4 p-md-5">
+                
+            <div class="card-body p-4 p-md-5">
                     <h2 class="h4 mb-3 text-danger font-body fw-bold">Danger Zone</h2>
                     <p>Permanently delete your account. For compliance with medical retention laws, your past records will be anonymized, but all future appointments will be cancelled and your login access revoked.</p>
                     
                     <form action="/patient/profile/delete" method="POST" onsubmit="return confirm('Are you absolutely sure you want to delete your account? This action cannot be undone.');">
+                        <?= csrf_field() ?>
                         <div class="form-check mb-3">
                             <input class="form-check-input" type="checkbox" value="1" id="confirm_delete" name="confirm_delete" required style="border: 2px solid #121212; border-radius: 0;">
                             <label class="form-check-label fw-bold text-danger" for="confirm_delete">

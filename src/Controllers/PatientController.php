@@ -127,6 +127,7 @@ class PatientController extends BaseController {
     public function updateProfile(): void {
         $this->requireRole('patient');
         $this->requirePost();
+        $this->verifyCsrfToken();
 
         $userId = $_SESSION['user_id'];
         $fullName = trim($_POST['full_name'] ?? '');
@@ -181,7 +182,7 @@ class PatientController extends BaseController {
     public function deleteAccount(): void {
         $this->requireRole('patient');
         $this->requirePost();
-
+        $this->verifyCsrfToken();
         if (empty($_POST['confirm_delete'])) {
             $_SESSION['error_message'] = "You must confirm account deletion.";
             header('Location: /patient/profile');

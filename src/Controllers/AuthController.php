@@ -19,6 +19,7 @@ class AuthController extends BaseController {
     public function login(): void {
         $error = null;
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $this->verifyCsrfToken(); //CSRF
             $email = filter_input(INPUT_POST, 'email', FILTER_SANITIZE_EMAIL);
             $password = $_POST['password'] ?? '';
 
@@ -48,6 +49,7 @@ class AuthController extends BaseController {
     public function register(): void {
         $error = null;
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $this->verifyCsrfToken(); //CSRF
             $full_name = htmlspecialchars($_POST['full_name'] ?? '');
             $email = filter_input(INPUT_POST, 'email', FILTER_SANITIZE_EMAIL);
             $password = $_POST['password'] ?? '';
@@ -82,6 +84,7 @@ class AuthController extends BaseController {
         $error = null;
         $success = null;
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $this->verifyCsrfToken(); //CSRF
             $email = filter_input(INPUT_POST, 'email', FILTER_SANITIZE_EMAIL);
             if ($email) {
                 $stmt = $this->db->prepare("SELECT id FROM users WHERE email = ?");
@@ -122,6 +125,7 @@ class AuthController extends BaseController {
                 $invalid_token = false;
 
                 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+                    $this->verifyCsrfToken(); //CSRF
                     $password = $_POST['password'] ?? '';
                     $confirm_password = $_POST['confirm_password'] ?? '';
 

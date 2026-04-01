@@ -28,6 +28,7 @@
                 </div>
             <?php else: ?>
                 <form action="/reset-pwd?token=<?= htmlspecialchars($_GET['token'] ?? '') ?>" method="POST">
+                    <?= csrf_field() ?>
                     <div class="mb-4">
                         <label for="password">New Password</label>
                         <div class="password-wrapper">

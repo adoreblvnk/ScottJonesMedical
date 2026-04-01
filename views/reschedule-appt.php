@@ -1,6 +1,6 @@
 
 
-<link href='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.css' rel='stylesheet' />
+<!-- <link href='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.css' rel='stylesheet' /> -->
 
 <div class="container py-5">
     <div class="row mb-5">
@@ -30,8 +30,10 @@
         opening_time: '<?= $appt['opening_time'] ?>',
         closing_time: '<?= $appt['closing_time'] ?>'
     };
+    
 
     render(
+        
         html`<${RescheduleApp} 
             appointmentId=${apptId} 
             doctorId=${doctorId} 

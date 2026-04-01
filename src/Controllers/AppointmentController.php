@@ -41,6 +41,8 @@ class AppointmentController extends BaseController {
     public function create(): void {
         $this->requirePost(true);
         $this->requireRole('patient', true);
+         $this->verifyCsrfToken(); //CSRF
+
         $input = $this->getJsonInput();
         $doctorId = $input['doctor_id'] ?? null;
         $start = $input['start_time'] ?? null;
@@ -116,6 +118,8 @@ class AppointmentController extends BaseController {
     public function reschedule(): void {
         $this->requirePost(true);
         $this->requireRole('patient', true);
+        $this->verifyCsrfToken(true); //CSRF
+
         $input = $this->getJsonInput();
         $id = $input['appointment_id'] ?? null;
         $newStart = $input['new_start_time'] ?? null;

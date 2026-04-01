@@ -92,6 +92,8 @@ class DoctorDashboardController extends BaseController {
     public function setLeave(): void {
         $this->requirePost(true);
         $this->requireRole('doctor', true);
+        $this->verifyCsrfToken(true); //CSRF
+
         $input = $this->getJsonInput();
         $start = $input['start_date'] ?? null;
         $end = $input['end_date'] ?? null;
@@ -125,6 +127,8 @@ class DoctorDashboardController extends BaseController {
     public function cancelAppointment(): void {
         $this->requirePost(true);
         $this->requireRole('doctor', true);
+        $this->verifyCsrfToken(true); //CSRF
+
         $input = $this->getJsonInput();
         $id = $input['appointment_id'] ?? null;
         if (!$id) $this->json(['success' => false, 'message' => 'Missing ID']);
@@ -143,6 +147,8 @@ class DoctorDashboardController extends BaseController {
     public function cancelLeave(): void {
         $this->requirePost(true);
         $this->requireRole('doctor', true);
+        $this->verifyCsrfToken(true); //CSRF
+
         $input = $this->getJsonInput();
         $id = $input['leave_id'] ?? null;
         if (!$id) $this->json(['success' => false, 'message' => 'Missing ID']);

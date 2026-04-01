@@ -10,9 +10,12 @@
 export async function api(url, method, body = null) {
     const options = {
         method,
+        credentials: 'same-origin',
         headers: {
             'Content-Type': 'application/json',
-        },
+            'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') ?? ''
+        }
+        
     };
 
     if (body) {

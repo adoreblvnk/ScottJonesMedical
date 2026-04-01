@@ -9,6 +9,7 @@ const SLOT_DURATION_MS = 30 * 60 * 1000;
 export default class RescheduleApp extends Component {
     constructor(props) {
         super(props);
+        console.log('RescheduleApp mounted with props:', props);
         this.calendarRef = createRef();
         this.viewportProbeRef = createRef();
         this.calendar = null;
@@ -318,6 +319,7 @@ export default class RescheduleApp extends Component {
     }
 
     handleConfirm = async () => {
+        document.body.insertAdjacentHTML('beforeend', '<div>Confirm clicked!</div>');
         const { selectedSlot } = this.state;
         const { appointmentId } = this.props;
 
@@ -326,16 +328,26 @@ export default class RescheduleApp extends Component {
         modals.confirm('Are you sure you want to reschedule this appointment to ' + this.formatSelectedTime(selectedSlot) + '?', async () => {
             this.setState({ isRescheduling: true });
 
+            const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+            console.error('CSRF token:', token);
+            if (!token) {
+                notifications.error('Missing CSRF token in page.');
+                this.setState({ isRescheduling: false });
+                return;
+            }
+
             try {
                 const response = await fetch('/api/appointments/reschedule', {
                     method: 'POST',
                     headers: { 
-                        'Content-Type': 'application/json' 
+                        'Content-Type': 'application/json',
+                        'X-CSRF-Token': token
                     },
                     body: JSON.stringify({
                         appointment_id: appointmentId,
                         new_start_time: selectedSlot
-                    })
+                    }),
+                    credentials: 'same-origin'
                 });
 
                 const result = await response.json();

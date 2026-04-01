@@ -14,6 +14,7 @@
         <?php endif; ?>
 
         <form action="/register" method="POST">
+            <?= csrf_field() ?>
             <div class="mb-4">
                 <label for="full_name">Full Name</label>
                 <input type="text" name="full_name" id="full_name" class="form-control form-control-brutal w-100" autocomplete="name" value="<?= $full_name ?? '' ?>" required autofocus>

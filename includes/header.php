@@ -15,6 +15,31 @@
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
     <!-- Custom CSS -->
     <link rel="stylesheet" href="/css/style.css">
+
+    <?php
+        // csrf_field() and csrf_token() simply read from $_SESSION.
+        // The token is always generated in index.php after Zebra_Session starts,
+        // so $_SESSION['csrf_token'] is guaranteed to exist here.
+        if (!function_exists('csrf_field')) {
+            function csrf_field(): string {
+                $token = htmlspecialchars($_SESSION['csrf_token'] ?? '', ENT_QUOTES, 'UTF-8');
+
+
+
+                return '<input type="hidden" name="csrf_token" value="' . $token . '">';
+            }
+        }
+        if (!function_exists('csrf_token')) {
+            function csrf_token(): string {
+                return $_SESSION['csrf_token'] ?? '';
+
+
+
+            }
+        }
+    ?>
+    <!-- CSRF token in meta tag — read by utils.js api() for all fetch() calls -->
+    <meta name="csrf-token" content="<?= htmlspecialchars(csrf_token(), ENT_QUOTES, 'UTF-8') ?>">
     
     <!-- Preact Import Map -->
     <script type="importmap">

@@ -37,6 +37,7 @@ class BlogController extends BaseController {
     public function add(): void {
         $this->requireRole('doctor');
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $this->verifyCsrfToken();
             $title = trim($_POST['title'] ?? '');
             $content = trim($_POST['content'] ?? '');
             $doctorId = $this->getDoctorId();
@@ -64,6 +65,7 @@ class BlogController extends BaseController {
         if (!$blog) die("Blog not found or unauthorized.");
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $this->verifyCsrfToken();
             $title = trim($_POST['title'] ?? '');
             $content = trim($_POST['content'] ?? '');
             if ($title && $content) {

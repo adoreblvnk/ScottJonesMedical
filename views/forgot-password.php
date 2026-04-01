@@ -20,6 +20,7 @@
         <?php endif; ?>
 
         <form action="/forgot-pwd" method="POST">
+            <?= csrf_field() ?>
             <div class="mb-4">
                 <label for="email">Email Address</label>
                 <input type="email" name="email" id="email" class="form-control form-control-brutal w-100" autocomplete="email" required autofocus>

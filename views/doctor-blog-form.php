@@ -8,6 +8,7 @@
             </h1>
             
             <form action="<?= isset($blog) ? '/doctor/blogs/edit/' . $blog['id'] : '/doctor/blogs/add' ?>" method="POST" class="p-4 border" style="border: 2px solid #121212 !important; box-shadow: 4px 4px 0 #121212; background: #F4F4F0;">
+                <?= csrf_field() ?>
                 <div class="mb-4">
                     <label for="title" class="form-label fw-bold">Post Title</label>
                     <input type="text" class="form-control" id="title" name="title" required 

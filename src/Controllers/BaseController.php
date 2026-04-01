@@ -75,4 +75,56 @@ abstract class BaseController {
     protected function getJsonInput(): ?array {
         return json_decode(file_get_contents('php://input'), true);
     }
+
+    //===========================================================================
+    // CSRF Protection
+    // =========================================================================
+ 
+    /**
+     * Returns the session CSRF token, creating it if it doesn't exist yet.
+     * The token is a 32-byte (64 hex char) cryptographically random value
+     * stored in $_SESSION and regenerated on each new session.
+     */
+    protected function getCsrfToken(): string {
+        // Token is always generated in index.php after Zebra_Session starts.
+        return $_SESSION['csrf_token'] ?? '';
+
+
+    }
+ 
+    /**
+     * Verifies the CSRF token from either:
+     *   - $_POST['csrf_token']         (HTML form submissions)
+     *   - X-CSRF-Token request header  (JSON API fetch calls)
+     *
+     * Calls $this->json() or http 403 and exits on failure.
+     */
+    protected function verifyCsrfToken(bool $isApi = false): void {
+        $sessionToken = $_SESSION['csrf_token'] ?? '';
+ 
+        // API requests send the token in the header
+        $requestToken = $isApi
+            ? ($_SERVER['HTTP_X_CSRF_TOKEN'] ?? '')
+            : ($_POST['csrf_token'] ?? '');
+ 
+        // hash_equals() prevents timing attacks
+        if (!$sessionToken || !hash_equals($sessionToken, $requestToken)) {
+            if ($isApi) {
+                $this->json(['success' => false, 'message' => 'Invalid CSRF token.'], 403);}
+            else {
+                http_response_code(403);
+                die('Invalid CSRF token.');
+            }
+        }
+    }
+
+    /**
+     * Renders a hidden CSRF input field for use inside HTML <form> tags.
+     * Usage in any view:  <?= $this->csrfField() ?>
+     * Or call the global helper:  <?= csrf_field() ?>
+     */
+    protected function csrfField(): string {
+        $token = htmlspecialchars($this->getCsrfToken(), ENT_QUOTES, 'UTF-8');
+        return '<input type="hidden" name="csrf_token" value="' . $token . '">';
+    }
 }
