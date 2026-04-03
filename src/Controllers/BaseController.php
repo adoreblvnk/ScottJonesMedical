@@ -13,6 +13,11 @@ abstract class BaseController {
      */
     protected function render(string $view, array $data = []): void {
         extract($data);
+        //Include custom style for clinics page
+        echo($view);
+        if (str_starts_with($view, 'clinic-search')) {
+            $page = "clinics";
+        }
         // Only include header and footer for non-email/non-pdf views
         if (!str_starts_with($view, 'emails/') && !str_starts_with($view, 'pdf/')) {
             require_once __DIR__ . "/../../includes/header.php";

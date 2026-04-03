@@ -16,6 +16,10 @@
     <!-- Custom CSS -->
     <link rel="stylesheet" href="/css/style.css">
     
+    <?php if ($page === 'clinics'): ?>
+        <link rel="stylesheet" href="/css/clinics.css">
+    <?php endif; ?>
+    
     <!-- Preact Import Map -->
     <script type="importmap">
     {

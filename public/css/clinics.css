@@ -1,0 +1,22 @@
+
+@media (min-width: 992px) {
+        .clinic-map-sticky {
+            position: sticky;
+            top: 2rem;
+        }
+
+        #map {
+            height: calc(100vh - 4rem) !important;
+            min-height: 520px;
+            max-height: 780px;
+        }
+    }
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

@@ -1,8 +1,9 @@
 <?php
 // Clinic data is now passed from ClinicController as $clinics
+
 ?>
 
-<div class="container py-5" aria-labelledby="clinics-heading">
+<div class="container py-5" role="region" aria-labelledby="clinics-heading">
     <h1 id="clinics-heading" class="mb-4 display-4" style="font-family: 'Cabinet Grotesk', sans-serif;">Our Clinics</h1>
     
     <div class="row">
@@ -94,28 +95,5 @@ $mapsApiKey = getenv('GOOGLE_MAPS_API_KEY') ?: 'YOUR_API_KEY_HERE';
      allow Maps JavaScript API, Places API, and Geocoding API. -->
 <script async defer src="https://maps.googleapis.com/maps/api/js?key=<?= htmlspecialchars($mapsApiKey) ?>&callback=initMap&libraries=places,geometry"></script>
 
-<style>
-    @media (min-width: 992px) {
-        .clinic-map-sticky {
-            position: sticky;
-            top: 2rem;
-        }
-
-        #map {
-            height: calc(100vh - 4rem) !important;
-            min-height: 520px;
-            max-height: 780px;
-        }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        * {
-            animation-duration: 0.01ms !important;
-            animation-iteration-count: 1 !important;
-            transition-duration: 0.01ms !important;
-            scroll-behavior: auto !important;
-        }
-    }
-</style>
 
 
