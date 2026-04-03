@@ -291,8 +291,8 @@ export default class DoctorDashboard extends Component {
                     <div class="col-md-6">
                         <div class="stat-card shadow-brutal border-brutal bg-accent p-4 h-100 d-flex flex-column justify-content-between">
                             <div>
-                                <span class="text-uppercase fw-bold small text-white opacity-75">Today's Appointments</span>
-                                <h2 class="font-display mb-0 fs-3 text-white">${stats.todayCount} Appointments</h2>
+                                <span class="text-uppercase fw-bold small" style="color: #000000;">Today's Appointments</span>
+                                <h2 class="font-display mb-0 fs-3" style="color: #000000;">${stats.todayCount} Appointments</h2>
                             </div>
                         </div>
                     </div>

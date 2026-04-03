@@ -34,7 +34,7 @@
                                         <a href="/doctor/blogs/edit/<?= $blog['id'] ?>" class="btn-brutal me-2 text-decoration-none p-1 border-0 shadow-none d-inline-block" style="border: 2px solid #121212 !important; font-size: 0.8rem;">Edit</a>
                                         <form action="/api/doctor/blogs/delete" method="POST" class="d-inline js-delete-blog-form">
                                             <input type="hidden" name="id" value="<?= $blog['id'] ?>">
-                                            <button type="submit" class="btn-brutal btn-brutal-primary p-1 border-0 shadow-none d-inline-block" style="border: 2px solid #121212 !important; font-size: 0.8rem;">Delete</button>
+                                            <button type="submit" class="btn-brutal btn-brutal-primary p-1 border-0 shadow-none d-inline-block" style="border: 2px solid #121212 !important; font-size: 0.8rem; color: #000000 !important;">Delete</button>
                                         </form>
                                     </td>
                                 </tr>
