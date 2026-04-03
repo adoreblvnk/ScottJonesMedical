@@ -5,7 +5,7 @@
     <div class="container py-5">
         <div class="row align-items-end">
             <div class="col-lg-8">
-                <p class="font-display text-uppercase fw-bold mb-2" style="color: var(--color-safety-vermilion); letter-spacing: 0.1em; font-size: 0.9rem;">About Scott Jones Medical</p>
+                <p class="font-display text-uppercase fw-bold mb-2" style="color: red; letter-spacing: 0.1em; font-size: 0.9rem;">About Scott Jones Medical</p>
                 <h1 class="font-display mb-4" style="color: var(--color-alabaster); font-size: clamp(3rem, 7vw, 5.5rem); line-height: 1;">Precision.<br>Care.<br><span style="color: var(--color-safety-vermilion);">Excellence.</span></h1>
             </div>
             <div class="col-lg-4">

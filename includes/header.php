@@ -50,7 +50,7 @@
                     <img src="/images/logo.png" alt="Logo" height="32" class="d-inline-block align-top">
                     <span>Scott Jones <span class="text-accent">Medical</span></span>
                 </a>
-                <button class="navbar-toggler rounded-0 border-brutal" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <button class="navbar-toggler rounded-0 border-brutal" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="navbar">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="collapse navbar-collapse" id="navbarNav">

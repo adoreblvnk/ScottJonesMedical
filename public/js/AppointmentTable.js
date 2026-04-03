@@ -15,7 +15,7 @@ const AppointmentTable = ({ appointments, onCancel, onReschedule, isPast = false
         <div class="d-lg-none d-grid gap-3">
             ${appointments.map((app) => html`
                 <article key=${app.id} class="border-brutal p-3 bg-light">
-                    <p class="font-display small text-uppercase mb-2">${formatDate(app.start_time)}</p>
+                    <h3 class="font-display small text-uppercase mb-2">${formatDate(app.start_time)}</h3>
                     <p class="font-body mb-1"><strong>Doctor:</strong> Dr. ${app.doctor_name}</p>
                     <p class="font-body mb-1"><strong>Clinic:</strong> ${app.clinic_name}</p>
                     <p class="font-body mb-3"><strong>Reason:</strong> ${app.reason}</p>
