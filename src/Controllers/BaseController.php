@@ -19,6 +19,7 @@ abstract class BaseController {
         }
         // Only include header and footer for non-email/non-pdf views
         if (!str_starts_with($view, 'emails/') && !str_starts_with($view, 'pdf/')) {
+            $page = "";
             require_once __DIR__ . "/../../includes/header.php";
         }
         require_once __DIR__ . "/../../views/{$view}.php";
