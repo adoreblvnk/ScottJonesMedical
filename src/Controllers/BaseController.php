@@ -14,6 +14,7 @@ abstract class BaseController {
     protected function render(string $view, array $data = []): void {
         extract($data);
         $page = "";
+  
         //Include custom style for clinics page
         if (str_starts_with($view, 'clinic-search')) {
             $page = "clinics";
@@ -22,9 +23,9 @@ abstract class BaseController {
         if (str_starts_with($view, 'blog')) {
             $page = "blog";
         }
-        //Include custom style for blog page
-        if (str_starts_with($view, 'register')) {
-            $page = "register";
+        //Include custom style for register and reset pwd page
+        if (str_starts_with($view, 'register') || str_starts_with($view, 'reset-password')) {
+            $page = "formreq";
         }
         // Only include header and footer for non-email/non-pdf views
         if (!str_starts_with($view, 'emails/') && !str_starts_with($view, 'pdf/')) {

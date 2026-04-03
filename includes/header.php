@@ -22,8 +22,8 @@
     <?php if ($page === 'blog'): ?>
         <link rel="stylesheet" href="/css/blog.css">
     <?php endif; ?>
-    <?php if ($page === 'register'): ?>
-        <link rel="stylesheet" href="/css/register.css">
+    <?php if ($page === 'formreq'): ?>
+        <link rel="stylesheet" href="/css/formrequirements.css">
     <?php endif; ?>
     
     <!-- Preact Import Map -->

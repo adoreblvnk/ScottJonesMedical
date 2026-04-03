@@ -51,13 +51,6 @@
                     <button type="submit" class="btn-brutal btn-brutal-primary w-100 text-center">Reset Password</button>
                 </form>
 
-                <style>
-                    .requirement.met {
-                        color: #198754 !important; /* Bootstrap success green */
-                        font-weight: 700;
-                    }
-                </style>
-
                 <script type="module">
                     const passwordInput = document.getElementById('password');
                     const form = document.querySelector('form');
