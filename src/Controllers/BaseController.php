@@ -22,6 +22,10 @@ abstract class BaseController {
         if (str_starts_with($view, 'blog')) {
             $page = "blog";
         }
+        //Include custom style for blog page
+        if (str_starts_with($view, 'register')) {
+            $page = "register";
+        }
         // Only include header and footer for non-email/non-pdf views
         if (!str_starts_with($view, 'emails/') && !str_starts_with($view, 'pdf/')) {
             require_once __DIR__ . "/../../includes/header.php";
