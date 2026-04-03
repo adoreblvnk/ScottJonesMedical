@@ -25,6 +25,9 @@
     <?php if ($page === 'formreq'): ?>
         <link rel="stylesheet" href="/css/formrequirements.css">
     <?php endif; ?>
+    <?php if ($page === 'patientdsh'): ?>
+        <link rel="stylesheet" href="/css/patientdashboard.css">
+    <?php endif; ?>
     
     <!-- Preact Import Map -->
     <script type="importmap">

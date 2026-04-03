@@ -44,27 +44,5 @@
     );
 </script>
 
-<style>
-    .table thead th { border-bottom: 2px solid var(--color-obsidian); }
-    .table td { border-bottom: 1px solid var(--color-obsidian); padding: 1.5rem 0.75rem; }
-    .badge { border-radius: 0; background: var(--color-alabaster); }
-    .dropdown-item:hover { background-color: var(--color-safety-vermilion); color: white; }
-
-    @media (max-width: 991.98px) {
-        .patient-dashboard-header h1 {
-            font-size: clamp(2rem, 10vw, 2.9rem);
-            line-height: 1.05;
-        }
-
-        .patient-dashboard-actions .btn-brutal {
-            width: 100%;
-        }
-
-        .table td,
-        .table th {
-            white-space: nowrap;
-        }
-    }
-</style>
 
 

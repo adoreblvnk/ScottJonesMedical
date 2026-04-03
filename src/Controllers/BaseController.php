@@ -27,6 +27,10 @@ abstract class BaseController {
         if (str_starts_with($view, 'register') || str_starts_with($view, 'reset-password')) {
             $page = "formreq";
         }
+        //Include custom style for patient dashboard
+        if (str_starts_with($view, 'patient-dashboard')) {
+            $page = "patientdsh";
+        }
         // Only include header and footer for non-email/non-pdf views
         if (!str_starts_with($view, 'emails/') && !str_starts_with($view, 'pdf/')) {
             require_once __DIR__ . "/../../includes/header.php";
