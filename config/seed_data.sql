@@ -124,17 +124,6 @@ JOIN doctors d ON d.user_id = u.id
 LEFT JOIN blogs b ON b.title = s.title AND b.doctor_id = d.id
 WHERE b.id IS NULL;
 
--- Seed expired password reset link
-INSERT INTO password_resets (user_id, token, expires_at)
-SELECT u.id, s.token, s.expires_at
-FROM (
-    SELECT 'john@example.com' AS email, 'demo_expired_token_12345' AS token, '2026-03-30 12:00:00' AS expires_at
-) s
-JOIN users u ON u.email = s.email
-LEFT JOIN password_resets pr ON pr.token = s.token
-WHERE pr.id IS NULL;
-
-
 -- Seed expired password reset link for Demo
 INSERT INTO password_resets (user_id, token, expires_at)
 SELECT u.id, s.token, s.expires_at
