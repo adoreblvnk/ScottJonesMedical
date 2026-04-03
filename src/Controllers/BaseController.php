@@ -14,7 +14,6 @@ abstract class BaseController {
     protected function render(string $view, array $data = []): void {
         extract($data);
         //Include custom style for clinics page
-        echo($view);
         if (str_starts_with($view, 'clinic-search')) {
             $page = "clinics";
         }
