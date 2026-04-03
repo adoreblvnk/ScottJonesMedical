@@ -19,6 +19,9 @@
     <?php if ($page === 'clinics'): ?>
         <link rel="stylesheet" href="/css/clinics.css">
     <?php endif; ?>
+    <?php if ($page === 'blog'): ?>
+        <link rel="stylesheet" href="/css/blog.css">
+    <?php endif; ?>
     
     <!-- Preact Import Map -->
     <script type="importmap">

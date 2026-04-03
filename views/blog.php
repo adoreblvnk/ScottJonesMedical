@@ -1,6 +1,6 @@
 
 
-<div class="container py-5" aria-labelledby="blog-heading">
+<div class="container py-5" role="region" aria-labelledby="blog-heading">
     <h1 id="blog-heading" class="mb-4 display-4" style="font-family: 'Cabinet Grotesk', sans-serif;">Health & Wellness Insights</h1>
     <div class="row">
         <div class="col-md-8 mx-auto">
@@ -22,18 +22,5 @@
         </div>
     </div>
 </div>
-
-<style>
-    @media (prefers-reduced-motion: reduce) {
-        * {
-            animation-duration: 0.01ms !important;
-            animation-iteration-count: 1 !important;
-            transition-duration: 0.01ms !important;
-            scroll-behavior: auto !important;
-        }
-    }
-    article a { text-decoration: underline; color: #E63946; font-weight: bold; }
-    article a:focus-visible { outline: 3px solid #121212; outline-offset: 2px; }
-</style>
 
 
